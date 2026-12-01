@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shas by 40">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F2F4FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1220" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; font: 14px system-ui, sans-serif; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<script>window.SB40_DAF = {"base":"daf/","file":{"Berachos":"Berakhot"},"have":{"Berachos":["2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","25","26","28","29","31","32","34","35","36","38","39","40","41","42","43","45","46","47","51","53","54","55","56","57","58","59","60","62","63","64","65","66","67","68","69","70","71","72","73","74","75","77","78","79","80","81","82","84","87","88","90","91","92","93","94","95","96","99","100","101","102","103","104","105","107","108","109","110","111","112","113","114","115","117","118","119","120","121","122","123","124","125"]}};</script>
+<title>Shas by 40 Group</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<style>
+/* Layout: a phone app. Three tabs at the bottom: Home is about you (streak, today, log), Race is
+   everyone, Posts is the chat feed. Logging opens a sheet that writes the WhatsApp post. */
+:root {
+  --bg: #F2F4FA; --card: #FFFFFF; --ink: #131A2E; --muted: #5A637A; --faint: #8D96AB; --line: #DDE2EC;
+  --track: #E4E8F1; --p1: #2456E6; --p2: #0C9A78; --p3: #8A4FD3; --flame: #F0612D; --gold: #E3A008; --gold-ink: #6B4A00;
+  --good: #0B7A4E; --good-bg: #DFF5EA; --note-bg: #E9EFFF; --note: #1C3F9F; --btn: #131A2E; --btn-ink: #FFFFFF; --scrim: rgba(10, 14, 26, 0.5);
+  --paper: #FBF7EE; --paper-ink: #1D1A16; --mark: rgba(36, 86, 230, 0.22);
+  --f-ui: "Rubik", "Segoe UI", system-ui, sans-serif;
+  --f-he: "Frank Ruhl Libre", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1220; --card: #161D30; --ink: #EAEEF8; --muted: #A4ADC2; --faint: #7A849B; --line: #29324A;
+  --track: #232C44; --p1: #7F9DFF; --p2: #3ED0A8; --p3: #B79BFF; --flame: #FF7A45; --gold: #F5BE3B; --gold-ink: #2B1E00;
+  --good: #5ADBA2; --good-bg: #14352A; --note-bg: #1B2748; --note: #BBCBFF; --btn: #EAEEF8; --btn-ink: #0D1220; --scrim: rgba(0, 0, 0, 0.6);
+  --paper: #14192A; --paper-ink: #E6E1D4; --mark: rgba(127, 157, 255, 0.32);
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0D1220; --card: #161D30; --ink: #EAEEF8; --muted: #A4ADC2; --faint: #7A849B; --line: #29324A;
+  --track: #232C44; --p1: #7F9DFF; --p2: #3ED0A8; --p3: #B79BFF; --flame: #FF7A45; --gold: #F5BE3B; --gold-ink: #2B1E00;
+  --good: #5ADBA2; --good-bg: #14352A; --note-bg: #1B2748; --note: #BBCBFF; --btn: #EAEEF8; --btn-ink: #0D1220; --scrim: rgba(0, 0, 0, 0.6);
+  --paper: #14192A; --paper-ink: #E6E1D4; --mark: rgba(127, 157, 255, 0.32);
+  color-scheme: dark }
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-ui); font-size: 16px; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
+.app { max-width: 480px; margin: 0 auto; padding-block: 14px 110px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { margin: 0; text-wrap: balance; }
+h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+h2 { font-size: 15px; font-weight: 600; color: var(--muted); }
+.he { font-family: var(--f-he); direction: rtl; unicode-bidi: isolate; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+svg.i { width: 1em; height: 1em; flex: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--p1); outline-offset: 2px; }
+.screen { display: flex; flex-direction: column; gap: 14px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0 6px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; }
+.av { border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; display: grid; place-items: center; flex: none; border: 0; }
+.av.s { width: 34px; height: 34px; font-size: 15px; } .av.m { width: 44px; height: 44px; font-size: 19px; }
+.preview { font-size: 13px; color: var(--note); background: var(--note-bg); border-radius: 12px; padding: 8px 12px; }
+/* Home hero */
+.hero { display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; padding: 22px 18px; }
+.ringwrap { position: relative; width: 190px; height: 190px; }
+.ringwrap svg { width: 100%; height: 100%; }
+.ringmid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.ringmid .big { font-size: 44px; font-weight: 800; }
+.ringmid .big.done { color: var(--good); font-size: 64px; }
+.ringmid span { font-size: 14px; color: var(--muted); }
+.hero .say { font-size: 20px; font-weight: 700; }
+.cta { width: 100%; border: 0; border-radius: 16px; background: var(--btn); color: var(--btn-ink); font-weight: 700; font-size: 18px; padding: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.cta.wa { background: #1FAF5A; color: #fff; }
+.ghost { width: 100%; border: 1px solid var(--line); background: transparent; border-radius: 16px; padding: 13px; font-weight: 600; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.stat { display: flex; flex-direction: column; gap: 2px; padding: 16px; text-decoration: none; color: inherit; }
+.stat .v { font-size: 34px; font-weight: 800; line-height: 1; display: flex; align-items: center; gap: 4px; }
+.stat .v.flame { color: var(--flame); } .stat .v.cold { color: var(--faint); }
+.stat .l { font-size: 14px; color: var(--muted); }
+.next { display: flex; flex-direction: column; gap: 8px; }
+.next .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.bar { height: 12px; background: var(--track); border-radius: 6px; overflow: hidden; }
+.bar div { height: 100%; border-radius: 6px; min-width: 6px; background: var(--c); }
+.medals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.medal { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.25; }
+.medal .disc { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; background: var(--track); color: var(--faint); }
+.medal.on .disc { background: var(--gold); color: var(--gold-ink); }
+.medal.on { color: var(--ink); font-weight: 500; }
+details summary { cursor: pointer; font-size: 14px; color: var(--muted); }
+details ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+details b { color: var(--ink); font-weight: 600; }
+.pill { font-size: 12px; padding: 1px 8px; border-radius: 999px; font-weight: 500; white-space: nowrap; background: var(--note-bg); color: var(--note); }
+/* Race */
+.race { display: flex; flex-direction: column; gap: 20px; padding-top: 26px; }
+.lane { display: flex; flex-direction: column; gap: 6px; }
+.track { position: relative; height: 46px; margin: 16px 23px 0; }
+.track .rail { position: absolute; left: -23px; right: -23px; top: 16px; height: 14px; border-radius: 7px; background: var(--track); overflow: hidden; }
+.track .rail div { height: 100%; background: var(--c); opacity: 0.35; border-radius: 7px; }
+.track .flag { position: absolute; right: -23px; top: 0; font-size: 26px; }
+.runner { position: absolute; top: 0; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; font-size: 19px; display: grid; place-items: center; border: 3px solid var(--card); }
+.runner .crown { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 22px; color: var(--gold); }
+@keyframes run { from { left: 0; } }
+.cap { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.cap .pct { font-weight: 800; font-size: 20px; color: var(--c); }
+.roster { display: flex; flex-direction: column; }
+.prow { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.prow:first-child { border-top: 0; padding-top: 0; } .prow:last-child { padding-bottom: 0; }
+.prow .st { display: flex; align-items: center; gap: 3px; font-weight: 800; font-size: 20px; color: var(--flame); }
+.prow .st.cold { color: var(--faint); }
+.ok { color: var(--good); font-weight: 600; }
+.times { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; }
+.times div { display: flex; flex-direction: column; }
+.times b { font-size: 22px; font-weight: 800; }
+.times span { font-size: 13px; color: var(--muted); }
+/* Group */
+.dots { display: flex; gap: 5px; }
+.dot { width: 30px; height: 30px; border-radius: 9px; background: var(--track); font-size: 12px; font-weight: 600; display: grid; place-items: center; color: var(--faint); }
+.dot.done { background: var(--c); color: #fff; }
+.dot.future { background: transparent; border: 1px dashed var(--line); }
+.tally { display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
+.tally .big { font-size: 26px; font-weight: 800; }
+.tally .faces { display: flex; gap: 10px; }
+.face { position: relative; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 21px; background: var(--track); color: var(--faint); }
+.face.done { background: var(--c); color: #fff; }
+.face.done::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 20px; height: 20px; border-radius: 50%; background: var(--good); border: 3px solid var(--card); box-sizing: border-box; }
+.member { display: flex; flex-direction: column; gap: 12px; }
+.mhead { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.mhead .st { display: flex; align-items: center; gap: 3px; font-weight: 800; font-size: 22px; color: var(--flame); }
+.mhead .st.cold { color: var(--faint); }
+.mfoot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nudge { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; }
+/* Posts */
+.feed { display: flex; flex-direction: column; gap: 16px; }
+.post { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; }
+.post .meta { font-size: 13px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bubble { display: inline-block; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 7px 12px; font-size: 15px; margin: 3px 0; }
+.read { font-size: 14px; color: var(--muted); }
+.read b { color: var(--c); font-weight: 700; }
+/* Tab bar */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.tabs nav { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+.tabs a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 0 8px; font-size: 12px; font-weight: 500; color: var(--faint); text-decoration: none; }
+.tabs a svg { font-size: 24px; }
+.tabs a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+/* Sheets and welcome */
+.scrim { position: fixed; inset: 0; z-index: 20; background: var(--scrim); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 480px; background: var(--card); border-radius: 26px 26px 0 0; padding: 10px 18px calc(22px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; max-height: 92%; overflow-y: auto; animation: up 0.28s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } }
+.grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); align-self: center; }
+.sheet h3 { margin: 0; font-size: 22px; font-weight: 800; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label, .field .lab { font-size: 13px; color: var(--muted); font-weight: 500; }
+select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 13px 12px; width: 100%; }
+.stepper { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
+.stepper button { border: 0; background: transparent; font-size: 26px; font-weight: 500; height: 52px; }
+.stepper output { text-align: center; font-size: 22px; font-weight: 700; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.outmsg { background: var(--good-bg); color: var(--good); border-radius: 16px; padding: 12px 14px; font-weight: 600; font-size: 17px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.outmsg span { font-size: 14px; font-weight: 500; white-space: nowrap; }
+.who { display: flex; flex-direction: column; gap: 10px; }
+.who button { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); background: var(--bg); border-radius: 16px; padding: 12px; font-size: 18px; font-weight: 700; text-align: left; }
+.who button .sub { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.how { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.how li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; }
+.how .n { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--card); font-size: 14px; font-weight: 700; display: grid; place-items: center; }
+code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; user-select: all; }
+/* The daf: an amud drawn line for line like the printed page; tap the line you reached. */
+@font-face { font-family: Vilna; src: url(fonts/Mekorot-Vilna.ttf); font-display: swap; }
+@font-face { font-family: VilnaBold; src: url(fonts/Mekorot-Vilna-Bold.ttf); font-display: swap; }
+@font-face { font-family: RashiScript; src: url(fonts/Mekorot-Rashi.ttf); font-display: swap; }
+.dafscreen { position: fixed; inset: 0; z-index: 30; background: var(--paper); color: var(--paper-ink); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); }
+.dafbar { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto auto; gap: 6px; align-items: center; padding: 8px max(10px, env(safe-area-inset-right, 0px)) 8px max(10px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.dafbar button { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: transparent; font-size: 20px; font-weight: 600; }
+.dafbar .ttl { text-align: center; font-size: 22px; font-weight: 700; }
+.dafscroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 14px; }
+.dafpage { position: relative; margin: 0 auto; }
+.vl { position: absolute; white-space: nowrap; direction: rtl; text-align: right; }
+.vl.vc { opacity: 0.82; }
+.vl.vm { cursor: pointer; border-radius: 3px; }
+.vl.vm.sel { background: var(--mark); box-shadow: 0 0 0 3px var(--mark); }
+.vl b { font-family: VilnaBold, "Frank Ruhl Libre", serif; font-weight: 700; }
+.daffoot { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 10px max(14px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.daffoot .cta { width: auto; padding: 12px 18px; font-size: 16px; }
+.dafmsg { padding: 60px 20px; text-align: center; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .runner, .sheet { animation: none; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M12.6 2c.5 3.200-1.300 4.900-2.900 6.700C8.300 10.300 7 12 7 14.500a5 5 0 0 0 10 0c0-1.300-.4-2.400-1-3.300-.300 1.100-1 1.900-1.900 2.200.5-3.300-.300-7.700-1.500-11.400z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h1.800v1.500H19l-2.600 4.300L19 12H7.800v10H6z"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8l4.500 3.500L12 5l4.500 6.500L21 8l-1.800 10H4.800z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.500l2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.900z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4.500C6.500 3.500 9.500 3.700 11.300 5v14.500C9.500 18.200 6.500 18 4 19zM20 4.500c-2.500-1-5.500-.800-7.300.500v14.500c1.800-1.300 4.800-1.500 7.300-.500z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M3.500 11.200L12 3.500l8.500 7.700V20.500h-5.700v-6H9.200v6H3.500z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4.500h16a1.500 1.500 0 0 1 1.500 1.500v9.500A1.500 1.500 0 0 1 20 17h-9l-5.500 4v-4H4a1.500 1.500 0 0 1-1.500-1.500V6A1.500 1.500 0 0 1 4 4.500z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><path fill="currentColor" d="M8 11a3.200 3.200 0 1 0 0-6.400A3.200 3.200 0 0 0 8 11zm8.500 0a2.700 2.700 0 1 0 0-5.400 2.700 2.700 0 0 0 0 5.400zM2 19c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500zm13.500 0c0-1.800-.600-3.300-1.600-4.500.800-.300 1.700-.500 2.600-.500 3 0 5.500 2 5.500 5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="app" id="app"></div>
+<div class="tabs"><nav id="tabs" aria-label="Sections"></nav></div>
+<div id="overlay"></div>
+<div id="dafov"></div>
+
+<script id="data" type="application/json">
+{
+  "asOf": "2026-12-01",
+  "preview": true,
+  "members": [
+    { "name": "Shaya", "color": "--p1",
+      "goal": { "label": "All of Shas", "masechtos": "ALL", "by": "2037-03-30", "byLabel": "Erev Pesach 5797", "days": [0,1,2,3,4], "startPlace": {}, "perDay": 45,
+        "sub": { "label": "Berachos", "masechtos": ["Berachos"] } } },
+    { "name": "Zelig", "color": "--p2",
+      "goal": { "label": "Seder Nashim", "masechtos": ["Yevamos","Kesubos","Nedarim","Nazir","Sotah","Gittin","Kiddushin"], "by": "2029-06-01", "byLabel": "his 30th birthday", "byExample": true, "days": [0,1,2,3,4], "startPlace": { "Kesubos": "18b" },
+        "sub": { "label": "Kesubos", "masechtos": ["Kesubos"] } } }
+  ],
+  "posts": [
+    { "who": "Zelig", "date": "2026-11-29", "masechta": "Kesubos", "from": "19a", "to": "20b", "minutes": 50, "text": "Kesubos 19a–20b · 50 min", "example": true },
+    { "who": "Shaya", "date": "2026-11-30", "masechta": "Berachos", "from": "2a", "to": "2b", "minutes": 52, "text": "Berachos 2a-2b, 52 min", "example": true },    { "who": "Zelig", "date": "2026-11-30", "masechta": "Kesubos", "from": "21a", "to": "22b", "minutes": 60, "text": "did 21a to 22b, about an hour", "example": true },
+    { "who": "Zelig", "date": "2026-12-01", "masechta": "Kesubos", "from": "23a", "to": "23b", "minutes": 30, "text": "Kesubos 23a–23b · 30 min", "example": true },
+    { "who": "Shaya", "date": "2026-12-01", "masechta": "Berachos", "from": "3a", "to": "3a", "minutes": 25, "text": "Berachos 3a · 25 min", "example": true }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  // Masechtos of the Bavli: [name, Hebrew, last daf]. Each runs from 2a to its last daf.
+  const BAVLI = [
+    ["Berachos","ברכות",64],["Shabbos","שבת",157],["Eruvin","עירובין",105],["Pesachim","פסחים",121],
+    ["Shekalim","שקלים",22],["Yoma","יומא",88],["Sukkah","סוכה",56],["Beitzah","ביצה",40],
+    ["Rosh Hashanah","ראש השנה",35],["Taanis","תענית",31],["Megillah","מגילה",32],["Moed Katan","מועד קטן",29],
+    ["Chagigah","חגיגה",27],["Yevamos","יבמות",122],["Kesubos","כתובות",112],["Nedarim","נדרים",91],
+    ["Nazir","נזיר",66],["Sotah","סוטה",49],["Gittin","גיטין",90],["Kiddushin","קידושין",82],
+    ["Bava Kamma","בבא קמא",119],["Bava Metzia","בבא מציעא",119],["Bava Basra","בבא בתרא",176],
+    ["Sanhedrin","סנהדרין",113],["Makkos","מכות",24],["Shevuos","שבועות",49],["Avodah Zarah","עבודה זרה",76],
+    ["Horayos","הוריות",14],["Zevachim","זבחים",120],["Menachos","מנחות",110],["Chullin","חולין",142],
+    ["Bechoros","בכורות",61],["Arachin","ערכין",34],["Temurah","תמורה",34],["Kereisos","כריתות",28],
+    ["Meilah","מעילה",37],["Niddah","נדה",73]
+  ];
+  const M = {}; BAVLI.forEach(function (b) { M[b[0]] = { he: b[1], last: b[2], dafim: b[2] - 1 }; });
+  const D = JSON.parse(document.getElementById("data").textContent);
+
+  function date(s) { const p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  // Amud index: 2a = 0, 2b = 1, 3a = 2 …
+  function amud(s) { const m = /^(\d+)([ab])$/.exec(s); return (+m[1] - 2) * 2 + (m[2] === "b" ? 1 : 0); }
+  function amudName(i) { return (Math.floor(i / 2) + 2) + (i % 2 ? "b" : "a"); }
+  // Dafim in a post. A time-only post has none. A post can stop partway down an amud (toLine:
+  // {n, of} = line n of the amud's `of` Gemara lines) and the next one picks up there (fromLine).
+  function daf(p) {
+    if (!p.from || !p.to) return 0;
+    let a = amud(p.to) - amud(p.from) + 1;
+    if (p.toLine) a -= 1 - p.toLine.n / p.toLine.of;
+    if (p.fromLine) a -= p.fromLine.n / p.fromLine.of;
+    return Math.max(0, a) / 2;
+  }
+  function dur(m) { m = Math.round(m); return m >= 60 ? Math.floor(m / 60) + "h" + (m % 60 ? " " + (m % 60) + "m" : "") : m + " min"; }
+  function fmt(n, d) { return Number(n).toLocaleString("en-US", { maximumFractionDigits: d || 0 }); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function icon(n) { return '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
+  function planDays(from, to, days) { let n = 0; for (let d = new Date(from); d <= to; d = addDays(d, 1)) if (days.indexOf(d.getDay()) >= 0) n++; return n; }
+  function dayNames(days) { const n = ["Sun","Mon","Tue","Wed","Thu","Fri","Shabbos"]; return days.join() === "0,1,2,3,4" ? "Sunday to Thursday" : days.map(function (d) { return n[d]; }).join(", "); }
+  function ordinal(n) { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  const heb = new Intl.DateTimeFormat("en-u-ca-hebrew", { day: "numeric", month: "long" });
+  const greg = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "short", day: "numeric" });
+  const mdY = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const md = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+  // Jewish dates, with the month names as the group says them.
+  const HMONTH = { Tishri: "Tishrei", Heshvan: "Cheshvan", Tevet: "Teves", Tamuz: "Tammuz" };
+  const hebFull = new Intl.DateTimeFormat("en-u-ca-hebrew", { day: "numeric", month: "long", year: "numeric" });
+  const weekday = new Intl.DateTimeFormat("en-US", { weekday: "long" });
+  function hdate(d, withYear) {
+    const o = {}; hebFull.formatToParts(d).forEach(function (x) { o[x.type] = x.value; });
+    return o.day + " " + (HMONTH[o.month] || o.month) + (withYear ? " " + o.year : "");
+  }
+  function hday(d) { const w = weekday.format(d); return (w === "Saturday" ? "Shabbos" : w) + ", " + hdate(d); }
+  const store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  const today = date(D.asOf);
+  const weekStart = addDays(today, -today.getDay());
+
+  const people = D.members.map(function (m) {
+    const g = m.goal;
+    // A goal can be dafim (finishing something by a date), a daily time, or both. With a daily
+    // time, the day and the week are measured in minutes and the dafim count toward the siyum.
+    const unit = g.perDay ? "min" : "daf";
+    const list = g.masechtos === "ALL" ? BAVLI.map(function (b) { return b[0]; }) : (g.masechtos || []);
+    const total = list.reduce(function (s, n) { return s + M[n].dafim; }, 0);
+    let before = 0;
+    Object.keys(g.startPlace || {}).forEach(function (n) { before += (amud(g.startPlace[n]) + 1) / 2; });
+    const posts = D.posts.filter(function (p) { return p.who === m.name; });
+    const sum = function (ps) { return ps.reduce(function (s, p) { return s + daf(p); }, 0); };
+    const on = function (d) { return posts.filter(function (p) { return p.date === d; }); };
+    const minutes = function (ps) { return ps.reduce(function (s, p) { return s + (p.minutes || 0); }, 0); };
+    const amt = function (ps) { return unit === "min" ? minutes(ps) : sum(ps); };
+    const done = before + sum(posts);
+    const by = g.by ? date(g.by) : null;
+    // A day's share: what was left when the week began, over the learning days left from Sunday.
+    const doneByWeek = before + sum(posts.filter(function (p) { return p.date < iso(weekStart); }));
+    const needDaf = total && by ? (total - doneByWeek) / Math.max(1, planDays(weekStart, by, g.days)) : null;
+    const perDay = unit === "min" ? g.perDay : needDaf;
+    const weekShare = perDay * g.days.length;
+    const weekPosts = posts.filter(function (p) { return p.date >= iso(weekStart); });
+    const weekDaf = sum(weekPosts), weekAmt = amt(weekPosts);
+    // The race: each day counts up to twice the daily share.
+    let counted = 0, mins = 0, learnedDays = 0;
+    const week = [];
+    for (let i = 0; i < 7; i++) {
+      const d = iso(addDays(weekStart, i));
+      const ps = on(d);
+      mins += ps.reduce(function (s, p) { return s + (p.minutes || 0); }, 0);
+      counted += Math.min(amt(ps), 2 * perDay);
+      if (ps.length) learnedDays++;
+      week.push({ l: "SMTWTFS"[i], done: ps.length > 0, future: d > D.asOf });
+    }
+    const todayDaf = sum(on(D.asOf)), todayAmt = amt(on(D.asOf)), postedToday = on(D.asOf).length > 0;
+    // Streak: learning days in a row. A day off never breaks it; today only counts once you've posted.
+    let streak = 0;
+    for (let i = 0, d = new Date(today); i < 400; i++, d = addDays(d, -1)) {
+      if (on(iso(d)).length > 0) streak++;
+      else if (i === 0) continue;
+      else if (g.days.indexOf(d.getDay()) >= 0) break;
+    }
+    let sub = null;
+    if (g.sub) {
+      const subTotal = g.sub.masechtos.reduce(function (s, n) { return s + M[n].dafim; }, 0);
+      let subDone = 0;
+      g.sub.masechtos.forEach(function (n) { if (g.startPlace && g.startPlace[n]) subDone += (amud(g.startPlace[n]) + 1) / 2; });
+      subDone += sum(posts.filter(function (p) { return g.sub.masechtos.indexOf(p.masechta) >= 0; }));
+      const left = Math.max(0, subTotal - subDone);
+      let end = g.sub.by ? date(g.sub.by) : null;
+      if (!end && needDaf) {
+        let n = Math.ceil(left / needDaf), d = new Date(today);
+        while (n > 0) { d = addDays(d, 1); if (g.days.indexOf(d.getDay()) >= 0) n--; }
+        end = d;
+      }
+      sub = { label: g.sub.label, first: g.sub.masechtos[0], total: subTotal, done: subDone, left: left, end: end, dated: !!g.sub.by };
+    }
+    return { m: m, g: g, name: m.name, c: "var(" + m.color + ")", total: total, done: done, by: by, perDay: perDay, weekShare: weekShare,
+             weekDaf: weekDaf, counted: counted, mins: mins, todayDaf: todayDaf, streak: streak, sub: sub,
+             posts: posts, last: posts[posts.length - 1], pct: counted / weekShare, wk: weekAmt / weekShare, week: week, learnedDays: learnedDays,
+             unit: unit, needDaf: needDaf, weekAmt: weekAmt, todayAmt: todayAmt, postedToday: postedToday,
+             doneToday: todayAmt >= perDay * 0.95, allMins: minutes(posts), allDaf: sum(posts) };
+  });
+  // Progress toward your own week's goal: a runner on a track to a flag (Home), or a slim bar (Group).
+  // An amount in the person's own unit: "1.5 daf" or "45 min".
+  function A(x, p) { return p.unit === "min" ? fmt(x) + " min" : fmt(x, 1) + " daf"; }
+  function N(x, p) { return p.unit === "min" ? fmt(x) : fmt(x, 1); }
+  function weekSay(p) {
+    return '<b>' + N(p.weekAmt, p) + ' of ' + A(p.weekShare, p) + '</b> this week' +
+      (p.wk >= 1 ? ' · <span class="ok">crowned</span>' : ' · ' + N(p.weekShare - p.weekAmt, p) + ' to the flag');
+  }
+  function weekTrack(p) {
+    const pos = Math.max(0, Math.min(1, p.wk)) * 100;
+    return '<div class="track" style="--c:' + p.c + '"><div class="rail"><div style="width:' + pos + '%"></div></div>' +
+      '<span class="flag">' + icon("flag") + '</span><span class="runner" style="left:' + pos + '%">' +
+      (p.wk >= 1 ? '<span class="crown">' + icon("crown") + '</span>' : "") + esc(p.name[0]) + '</span></div>';
+  }
+  function weekBar(p) {
+    return '<div class="wk"><div class="bar"><div style="width:' + Math.min(100, p.wk * 100) + '%"></div></div>' + icon("flag") + '</div>';
+  }
+  function dots(p) {
+    return '<div class="dots">' + p.week.map(function (w) { return '<span class="dot' + (w.done ? " done" : w.future ? " future" : "") + '">' + w.l + '</span>'; }).join("") + '</div>';
+  }
+  const ranked = people.slice().sort(function (a, b) { return b.pct - a.pct; });
+  const byName = {}; people.forEach(function (p) { byName[p.name] = p; });
+
+  let me = byName[store.get("sb40.me")] || null;
+  const app = document.getElementById("app"), overlay = document.getElementById("overlay");
+
+  function avatar(p, size, tag) {
+    return '<' + (tag || "span") + ' class="av ' + size + '" style="--c:' + p.c + '"' + (tag === "button" ? ' data-act="who" aria-label="Switch player"' : "") + '>' + esc(p.name[0]) + '</' + (tag || "span") + '>';
+  }
+  function previewNote() { return D.preview ? '<div class="preview">Preview: the learning shown here is made up, to show what your posts turn into.</div>' : ""; }
+
+  // ---- Home: you ----
+  function ring(frac, col) {
+    const r = 82, c = 2 * Math.PI * r, a = Math.min(1, frac);
+    return '<svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="' + r + '" fill="none" stroke="var(--track)" stroke-width="16"/>' +
+      (a > 0 ? '<circle cx="95" cy="95" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="16" stroke-linecap="round" stroke-dasharray="' + (c * a) + ' ' + c + '" transform="rotate(-90 95 95)"/>' : "") + '</svg>';
+  }
+  function medals(p) {
+    const s = p.sub;
+    return [
+      { on: p.posts.length > 0, i: "star", t: "First post" },
+      { on: p.streak >= 3, i: "flame", t: "3 days in a row" },
+      { on: p.wk >= 1, i: "crown", t: "Crowned this week" },
+      { on: s && s.left <= 0, i: "book", t: s ? "Siyum " + s.label : "Siyum" }
+    ].map(function (m) { return '<div class="medal' + (m.on ? " on" : "") + '"><span class="disc">' + icon(m.i) + '</span>' + esc(m.t) + '</div>'; }).join("");
+  }
+  function home() {
+    if (!me) {
+      return '<div class="screen"><div class="top"><h1>Shas by 40</h1></div>' +
+        '<div class="card hero"><div class="say">Pick your name to see your streak and log your learning.</div>' +
+        '<button class="cta" data-act="who">Who are you?</button></div></div>';
+    }
+    const p = me, doneToday = p.doneToday, frac = p.todayAmt / p.perDay;
+    const togo = Math.max(0, p.perDay - p.todayAmt);
+    const mid = doneToday
+      ? '<div class="big done">' + icon("check") + '</div><span>' + A(p.todayAmt, p) + ' today</span>'
+      : '<div class="big num">' + N(togo, p) + '</div><span>' + p.unit + ' to go today</span>';
+    const say = doneToday ? "Done for today. " + (p.streak > 1 ? p.streak + " days in a row!" : "Nice start.")
+      : p.todayAmt > 0 ? (frac >= 0.5 ? "Over halfway. Finish it off." : "Good start. Keep going.")
+      : p.streak > 0 ? "Learn today to keep your " + p.streak + "-day streak." : "Start a streak today.";
+    const s = p.sub;
+    return '<div class="screen" style="--c:' + p.c + '">' +
+      '<div class="top"><div><h1>Hi ' + esc(p.name) + '</h1><div class="muted small">' + esc(hday(today)) + ' ' + esc(hdate(today, true).split(" ").pop()) + '</div></div>' + avatar(p, "m", "button") + '</div>' +
+      previewNote() +
+      '<div class="card hero"><div class="ringwrap">' + ring(frac, p.c) + '<div class="ringmid">' + mid + '</div></div>' +
+        '<div class="say">' + esc(say) + '</div>' +
+        '<button class="cta" data-act="log">' + icon("plus") + (p.postedToday ? "Log more learning" : "Log learning") + '</button></div>' +
+      '<div class="duo">' +
+        '<div class="card stat"><div class="v num ' + (p.streak ? "flame" : "cold") + '">' + icon("flame") + p.streak + '</div><div class="l">day streak</div></div>' +
+        '<div class="card stat"><div class="v num">' + p.learnedDays + '<span style="font-size:18px;font-weight:600;color:var(--muted)">&nbsp;of ' + p.g.days.length + '</span></div><div class="l">days this week</div></div>' +
+      '</div>' +
+      '<div class="card" style="display:flex;flex-direction:column;gap:12px"><h2>This week\'s goal</h2>' + weekTrack(p) +
+        '<div class="num">' + weekSay(p) + '</div>' + dots(p) + '</div>' +
+      (s ? '<div class="card next"><h2>Next siyum</h2><div class="row"><span style="font-size:20px;font-weight:700">' + esc(s.label) + ' <span class="he muted" style="font-weight:500">' + M[s.first].he + '</span></span>' +
+        '<span class="muted small num">' + (s.end ? (s.dated ? "by " : "around ") + esc(hdate(s.end)) : "") + '</span></div>' +
+        '<div class="bar"><div style="width:' + Math.min(100, 100 * s.done / s.total) + '%"></div></div>' +
+        '<div class="muted small num">' + fmt(s.left, 1) + ' daf to go · ' + fmt(s.done, 1) + ' of ' + fmt(s.total) + ' done</div></div>' : "") +
+      '<div class="card" style="display:flex;flex-direction:column;gap:12px"><h2>Your time</h2><div class="times">' +
+        '<div><b class="num">' + dur(p.mins) + '</b><span>this week</span></div>' +
+        '<div><b class="num">' + dur(p.allMins) + '</b><span>all together</span></div>' +
+        (p.allDaf > 0 && p.allMins > 0 ? '<div><b class="num">' + fmt(p.allMins / p.allDaf) + ' min</b><span>a daf, on average</span></div>' : "") +
+      '</div></div>' +
+      '<div class="card" style="display:flex;flex-direction:column;gap:14px"><h2>Medals</h2><div class="medals">' + medals(p) + '</div></div>' +
+      '<div class="card"><details><summary>The numbers behind it</summary><ul class="num">' +
+        '<li>Goal: <b>' + esc(p.g.label) + '</b>' + (p.by ? ' by ' + esc(p.g.byLabel) + ' (' + esc(hdate(p.by, true)) + ')' : "") + (p.g.byExample ? ' <span class="pill">made-up date</span>' : "") + '</li>' +
+        (p.unit === "min" ? '<li>Your daily time: <b>' + A(p.perDay, p) + '</b>, ' + esc(dayNames(p.g.days)) + '</li>' : "") +
+        (p.needDaf ? '<li>To finish on time: <b>' + fmt(p.needDaf, 1) + ' daf a day</b>' + (p.unit === "min" ? '. This week so far: ' + fmt(p.weekDaf, 1) + ' daf in ' + p.learnedDays + ' day' + (p.learnedDays === 1 ? "" : "s") : ", " + esc(dayNames(p.g.days))) + '</li>' : "") +
+        '<li>This week: <b>' + N(p.weekAmt, p) + ' of ' + A(p.weekShare, p) + '</b></li>' +
+        (p.total ? '<li>Whole goal: <b>' + fmt(p.done, 1) + ' of ' + fmt(p.total) + ' dafim</b> (' + fmt(100 * p.done / p.total, 1) + '%)</li>' : "") +
+      '</ul></details></div></div>';
+  }
+
+  // ---- Group: who learned today, and everyone's week. No ranking: it's for accountability. ----
+  function group() {
+    const order = people.slice().sort(function (a, b) { return (b === me) - (a === me); });
+    const doneN = people.filter(function (p) { return p.postedToday; }).length;
+    const wkDaf = people.reduce(function (s, p) { return s + p.weekDaf; }, 0), wkMin = people.reduce(function (s, p) { return s + p.mins; }, 0);
+    const faces = people.map(function (p) { return '<span class="face' + (p.postedToday ? " done" : "") + '" style="--c:' + p.c + '" title="' + esc(p.name) + '">' + esc(p.name[0]) + '</span>'; }).join("");
+    const cards = order.map(function (p) {
+      const t = p.doneToday ? '<span class="ok">Done today · ' + A(p.todayAmt, p) + '</span>'
+        : p.postedToday ? 'Started today · ' + N(p.todayAmt, p) + ' of ' + A(p.perDay, p) : "Hasn't learned yet today";
+      const nudge = p !== me && !p.postedToday && p.wk < 1
+        ? '<a class="nudge" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(p.name + ", did you learn today?") + '">Nudge ' + esc(p.name) + '</a>' : "";
+      return '<div class="card member" style="--c:' + p.c + '"><div class="mhead">' + avatar(p, "m") +
+        '<div><div style="font-weight:700;font-size:18px">' + esc(p.name) + (p === me ? ' <span class="muted" style="font-weight:400;font-size:14px">(you)</span>' : "") + (p.m.madeUp ? ' <span class="pill">made-up person</span>' : "") + '</div><div class="muted small num">' + t + '</div></div>' +
+        '<div class="st num' + (p.streak ? "" : " cold") + '">' + icon("flame") + p.streak + '</div></div>' +
+        weekTrack(p) + '<div class="small num">' + weekSay(p) + '</div>' +
+        dots(p) +
+        '<div class="mfoot"><span class="muted small num">' + (p.sub ? esc(p.sub.label) + ", " + fmt(p.sub.left, 1) + " daf to the siyum" : esc(p.g.label)) + (p.mins ? " · " + dur(p.mins) + " this week" : "") + '</span>' + nudge + '</div></div>';
+    }).join("");
+    return '<div class="screen"><div class="top"><div><h1>The group</h1><div class="muted small">' + esc(hday(today)) + '</div></div></div>' +
+      '<div class="card tally"><div class="faces">' + faces + '</div><div class="big num">' + (doneN === people.length ? "Everyone learned today" : doneN + " of " + people.length + " learned today") + '</div>' +
+        '<div class="muted num">Together this week: <b style="color:var(--ink)">' + fmt(wkDaf, 1) + ' daf</b> and <b style="color:var(--ink)">' + dur(wkMin) + '</b></div></div>' +
+      cards +
+      '<div class="muted small">Everyone has their own goal and pace. A day is done when you\'ve learned your own share for it.</div></div>';
+  }
+  function race() {
+    const lanes = ranked.map(function (p, i) {
+      const pos = Math.max(0, Math.min(1, p.pct)) * 100;
+      const say = p.pct >= 1 ? "crossed the flag" : fmt(Math.max(0, p.weekShare - p.counted), 1) + " daf to the flag";
+      return '<div class="lane" style="--c:' + p.c + '"><div class="track"><div class="rail"><div style="width:' + pos + '%"></div></div>' +
+        '<span class="flag">' + icon("flag") + '</span>' +
+        '<span class="runner" style="left:' + pos + '%">' + (i === 0 && p.pct > 0 ? '<span class="crown">' + icon("crown") + '</span>' : "") + esc(p.name[0]) + '</span></div>' +
+        '<div class="cap"><span><b>' + esc(p.name) + (p === me ? " (you)" : "") + '</b> <span class="muted">' + say + '</span></span><span class="pct num">' + Math.round(p.pct * 100) + '%</span></div></div>';
+    }).join("");
+    const roster = ranked.map(function (p) {
+      const t = p.todayDaf >= p.perDay - 0.05 ? '<span class="ok">Done today</span>' : p.todayDaf > 0 ? "Started today" : "Not yet today";
+      return '<div class="prow">' + avatar(p, "m") + '<div><div style="font-weight:700">' + esc(p.name) + '</div><div class="muted small">' + t + (p.sub ? " · " + esc(p.sub.label) + ", " + fmt(p.sub.left, 1) + " daf to the siyum" : "") + '</div></div>' +
+        '<div class="st num' + (p.streak ? "" : " cold") + '">' + icon("flame") + p.streak + '</div></div>';
+    }).join("");
+    return '<div class="screen"><div class="top"><div><h1>This week\'s race</h1><div class="muted small">Ends Shabbos. A new one starts Sunday.</div></div></div>' +
+      '<div class="card"><div class="race">' + lanes + '</div></div>' +
+      '<div class="muted small">Everyone runs their own race: your flag is what your own goal needs this week. A long night counts double at most, so steady days win.</div>' +
+      '<div class="card"><div class="roster">' + roster + '</div></div></div>';
+  }
+
+  // ---- Posts: the chat feed ----
+  function feed() {
+    const rows = D.posts.slice().reverse().map(function (x) {
+      const p = byName[x.who];
+      return '<div class="post" style="--c:' + p.c + '">' + avatar(p, "s") + '<div>' +
+        '<div class="meta"><b style="color:var(--ink)">' + esc(x.who) + '</b><span>' + esc(hday(date(x.date))) + '</span>' + (x.example ? '<span class="pill">made up</span>' : "") + '</div>' +
+        '<div class="bubble">' + esc(x.text) + '</div>' +
+        '<div class="read num">' + (x.from
+          ? '<b>+' + fmt(daf(x), 1) + ' daf</b> · <span class="he">' + M[x.masechta].he + '</span> ' + esc(x.from) + (x.from === x.to ? "" : '–' + esc(x.to)) + (x.minutes ? ' · ' + x.minutes + ' min' : "")
+          : '<b>+' + (x.minutes || 0) + ' min</b>') + '</div></div></div>';
+    }).join("");
+    return '<div class="screen"><div class="top"><div><h1>Posts</h1><div class="muted small">Straight from the WhatsApp group</div></div></div>' +
+      '<div class="card"><div class="feed">' + rows + '</div></div>' +
+      '<button class="ghost" data-act="help">How does this work?</button></div>';
+  }
+
+  // ---- Sheets ----
+  function closeSheet() { overlay.innerHTML = ""; }
+  function sheet(html) { overlay.innerHTML = '<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true"><span class="grab"></span>' + html + '</div></div>'; }
+  const HOW = '<ol class="how">' +
+    '<li><span class="n">1</span><div><b>Learn, then post in the group.</b><div class="muted small">Tap Log learning and it writes the post for you, or type it yourself.</div></div></li>' +
+    '<li><span class="n">2</span><div><b>The group sees you learned,</b><div class="muted small">and your streak stays alive. Days off never break it.</div></div></li>' +
+    '<li><span class="n">3</span><div><b>Finish a masechta, win a medal.</b><div class="muted small">Everyone has their own goal, so everyone can win.</div></div></li></ol>';
+  const GOAL_EXAMPLE = "Goal: Seder Nashim by my 30th birthday, Adar 14 5789. Now: Kesubos. Holding Kesubos 23b. Sun–Thu.";
+  function whoSheet(first) {
+    sheet('<h3>' + (first ? "Welcome to Shas by 40" : "Who are you?") + '</h3>' + (first ? HOW + '<div class="lab muted small" style="font-weight:600">Who are you?</div>' : "") +
+      '<div class="who">' + people.map(function (p) {
+        return '<button data-act="pick" data-name="' + esc(p.name) + '">' + avatar(p, "m") + '<span>' + esc(p.name) + '<span class="sub">' + esc(p.g.label) + '</span></span></button>';
+      }).join("") + '<button data-act="new"><span class="av m" style="--c:var(--faint)">+</span><span>I\'m new here<span class="sub">Set your goal and join</span></span></button></div>');
+  }
+  function newSheet() {
+    sheet('<h3>Join the group</h3><div class="muted">Post one line in the WhatsApp group with your goal. You\'ll show up here after that.</div>' +
+      '<code class="fmt">' + esc(GOAL_EXAMPLE) + '</code>' +
+      '<div class="muted small">Your big goal and its date, the masechta you\'re on now, where you\'re holding, and the days you learn. You can add a daily time ("45 min a day"), or make that your whole goal.</div>' +
+      '<a class="cta wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Goal: ") + '">Write it in WhatsApp</a>' +
+      '<button class="ghost" data-act="close-btn">Just look around</button>');
+  }
+  function helpSheet() {
+    sheet('<h3>How it works</h3>' + HOW + '<div class="field"><span class="lab">A learning post</span><code class="fmt">Kesubos 23a–24b · 40 min</code></div>' +
+      '<div class="field"><span class="lab">Your goal, once</span><code class="fmt">' + esc(GOAL_EXAMPLE) + '</code></div>' +
+      '<div class="field"><span class="lab">Add a daily time if you want one, with a daf goal or on its own</span><code class="fmt">Goal: All of Shas by Erev Pesach 5797. Now: Berachos. 45 min a day, Sun–Thu.</code></div>' +
+      '<button class="ghost" data-act="close-btn">Got it</button>');
+  }
+  // Log learning: pick where you learned and how long; it writes the group post.
+  const log = { masechta: "Berachos", from: 0, to: 1, minutes: 45, toLine: null, fromLine: null };
+  function logText() {
+    const range = log.from === log.to ? amudName(log.from) : amudName(log.from) + "–" + amudName(log.to);
+    return log.masechta + " " + range + (log.toLine ? " line " + log.toLine.n : "") + " · " + log.minutes + " min";
+  }
+  function logDaf() { return daf({ from: amudName(log.from), to: amudName(log.to), toLine: log.toLine, fromLine: log.fromLine }); }
+  function logSheet() {
+    const p = me;
+    const lastDaf = p.posts.filter(function (x) { return x.from; }).pop();
+    log.masechta = lastDaf ? lastDaf.masechta : p.sub ? p.sub.first : "Berachos";
+    const start = lastDaf ? amud(lastDaf.to) + 1 : (p.g.startPlace && p.g.startPlace[log.masechta] ? amud(p.g.startPlace[log.masechta]) + 1 : 0);
+    log.from = start; log.to = start + 1; log.minutes = 45; log.toLine = null; log.fromLine = null;
+    if (lastDaf && lastDaf.toLine) { log.from = amud(lastDaf.to); log.to = log.from; log.fromLine = lastDaf.toLine; }   // pick up mid-amud
+    sheet('<h3>Log learning</h3>' +
+      '<div class="field"><label for="logMasechta">Masechta</label><select id="logMasechta">' + BAVLI.map(function (b) { return '<option' + (b[0] === log.masechta ? " selected" : "") + '>' + b[0] + '</option>'; }).join("") + '</select></div>' +
+      '<div class="two"><div class="field"><span class="lab">From</span><div class="stepper"><button data-step="from" data-d="-1" aria-label="Earlier">−</button><output id="logFrom"></output><button data-step="from" data-d="1" aria-label="Later">+</button></div></div>' +
+      '<div class="field"><span class="lab">To</span><div class="stepper"><button data-step="to" data-d="-1" aria-label="Earlier">−</button><output id="logTo"></output><button data-step="to" data-d="1" aria-label="Later">+</button></div></div></div>' +
+      '<button class="ghost" id="logMark" data-act="daf-open" hidden>Mark the exact line on the daf</button>' +
+      '<div class="field"><span class="lab">How long</span><div class="stepper"><button data-step="minutes" data-d="-5" aria-label="Less">−</button><output id="logMin"></output><button data-step="minutes" data-d="5" aria-label="More">+</button></div></div>' +
+      '<div class="field"><span class="lab">Your post</span><div class="outmsg"><span id="logOut" style="font-size:17px;font-weight:600;white-space:normal"></span><span id="logDaf"></span></div></div>' +
+      '<a class="cta wa" id="logSend" target="_blank" rel="noopener" href="#">Post in WhatsApp</a>' +
+      '<button class="ghost" data-act="copy" id="logCopy">Copy the post</button>' +
+      '<div class="muted small" style="text-align:center">Pick the Shas by 40 group and send. Add a photo there if you like.</div>');
+    logPaint();
+  }
+  function logPaint() {
+    const max = (M[log.masechta].last - 1) * 2 - 1;
+    log.from = Math.max(0, Math.min(log.from, max)); log.to = Math.max(log.from, Math.min(log.to, max));
+    log.minutes = Math.max(5, Math.min(log.minutes, 600));
+    document.getElementById("logFrom").textContent = amudName(log.from);
+    document.getElementById("logTo").textContent = amudName(log.to);
+    document.getElementById("logMin").textContent = log.minutes + " min";
+    document.getElementById("logOut").textContent = logText();
+    document.getElementById("logDaf").textContent = "+" + fmt(logDaf(), 2) + " daf";
+    const mark = document.getElementById("logMark");
+    mark.hidden = !hasDaf(log.masechta, log.to);
+    mark.textContent = log.toLine ? "Up to line " + log.toLine.n + " of " + log.toLine.of + " on " + amudName(log.to) + " · change" : "Mark the exact line on the daf";
+    document.getElementById("logSend").href = "https://wa.me/?text=" + encodeURIComponent(logText());
+  }
+
+  // ---- The daf: an amud drawn line for line like the printed page; tap the line you reached ----
+  // window.SB40_DAF is set by the hosted build: {base, file: {Berachos: "Berakhot"}, have: {Berachos: ["2", "3", …]}}
+  // (the amudim that have a layout; the files are keyed like the app's packs, "2" = 2a).
+  const DAF = window.SB40_DAF || null;
+  const dafov = document.getElementById("dafov");
+  const dafView = { masechta: null, amud: 0, zoom: 1.7, L: null, sel: null, of: 0, token: 0 };
+  function hasDaf(m, i) { return !!(DAF && DAF.have[m] && DAF.have[m].indexOf(String(i + 2)) >= 0); }
+  function heNum(n) {
+    const ones = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"], tens = ["", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ"];
+    let s = ""; if (n >= 100) { s = "ק"; n -= 100; }
+    return s + (n === 15 ? "טו" : n === 16 ? "טז" : tens[Math.floor(n / 10)] + ones[n % 10]);
+  }
+  function closeDaf() { dafView.token++; dafov.innerHTML = ""; }
+  function openDaf(m, i, sel) {
+    dafView.masechta = m; dafView.amud = i; dafView.sel = sel || null;
+    dafov.innerHTML = '<div class="dafscreen" role="dialog" aria-modal="true" aria-label="The daf">' +
+      '<div class="dafbar"><button data-act="daf-close" aria-label="Back">✕</button><button data-act="daf-nav" data-d="-1" aria-label="Previous amud">‹</button>' +
+      '<div class="ttl he" id="dafTtl"></div><button data-act="daf-nav" data-d="1" aria-label="Next amud">›</button>' +
+      '<button data-act="daf-zoom" data-d="-1" aria-label="Smaller">−</button><button data-act="daf-zoom" data-d="1" aria-label="Bigger">+</button></div>' +
+      '<div class="dafscroll" id="dafScroll"><div class="dafpage" id="dafPage"></div></div>' +
+      '<div class="daffoot"><span id="dafSay"></span><button class="cta" data-act="daf-use" id="dafUse" hidden>Use this line</button></div></div>';
+    loadDaf();
+  }
+  function dafSay() {
+    const say = document.getElementById("dafSay"), use = document.getElementById("dafUse");
+    if (!say) return;
+    say.textContent = dafView.sel ? "Line " + dafView.sel + " of " + dafView.of : dafView.L ? "Tap the line you got up to" : "";
+    use.hidden = !dafView.sel;
+  }
+  function loadDaf() {
+    const t = ++dafView.token, m = dafView.masechta, i = dafView.amud, page = document.getElementById("dafPage");
+    document.getElementById("dafTtl").textContent = M[m].he + " " + heNum(Math.floor(i / 2) + 2) + (i % 2 ? ":" : ".");
+    dafView.L = null; page.style.width = ""; page.style.height = ""; dafSay();
+    if (!hasDaf(m, i)) { page.innerHTML = '<div class="dafmsg">This amud isn\'t drawn yet. Use the amud buttons instead.</div>'; return; }
+    page.innerHTML = '<div class="dafmsg">Opening the daf…</div>';
+    const fonts = document.fonts ? Promise.all([document.fonts.load("16px Vilna"), document.fonts.load("16px VilnaBold"), document.fonts.load("12px RashiScript")]).catch(function () {}) : null;
+    Promise.all([fetch(DAF.base + DAF.file[m] + "/" + (i + 2) + ".json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }), fonts])
+      .then(function (r) { if (t === dafView.token) { dafView.L = r[0]; paintDaf(true); } },
+            function () { if (t === dafView.token) page.innerHTML = '<div class="dafmsg">Couldn\'t open this amud. Check your connection and try again.</div>'; });
+  }
+  function paintDaf(center) {
+    const L = dafView.L, sc = document.getElementById("dafScroll"), page = document.getElementById("dafPage");
+    if (!L || !sc) return;
+    const width = (sc.clientWidth - 28) * dafView.zoom, scale = width / L.w;
+    // Gemara lines top to bottom give the line numbers, and their spacing gives the type size.
+    const mains = (L.main || []).map(function (l, k) { return { l: l, k: k, cy: (l[1] + l[3]) / 2 }; }).sort(function (a, b) { return a.cy - b.cy; });
+    const gaps = [];
+    for (let k = 1; k < mains.length; k++) { const g = mains[k].cy - mains[k - 1].cy; if (g > 20 && g < 200) gaps.push(g); }
+    gaps.sort(function (a, b) { return a - b; });
+    const gem = (gaps.length ? gaps[gaps.length >> 1] : 100) * scale * 0.74;
+    const num = {}; mains.forEach(function (x, r) { num[x.k] = r + 1; });
+    dafView.of = mains.length;
+    page.innerHTML = ""; page.style.width = width + "px";
+    let bottom = 0; const els = [];
+    [["main", "Vilna", gem], ["inner", "RashiScript", gem * 0.82], ["outer", "RashiScript", gem * 0.82]].forEach(function (R) {
+      (L[R[0]] || []).forEach(function (l, k) {
+        const d = document.createElement("div"), main = R[0] === "main", size = R[2];
+        const cy = ((l[1] + l[3]) / 2 - L.top) * scale, bold = main ? l[6] : l[5];
+        d.className = "vl " + (main ? "vm" : "vc");
+        d.style.cssText = "left:" + (l[0] - L.lo) * scale + "px;width:" + (l[2] - l[0]) * scale + "px;top:" + (cy - size * 0.62) + "px;font-size:" + size + "px;line-height:" + size * 1.2 + "px;font-family:" + R[1] + ",'Frank Ruhl Libre',serif";
+        d.innerHTML = l[4].map(function (t, j) { return bold.indexOf(j) >= 0 ? "<b>" + esc(t) + "</b>" : esc(t); }).join(" ");
+        if (main) { d.dataset.n = num[k]; if (dafView.sel === num[k]) d.classList.add("sel"); }
+        page.appendChild(d); els.push(d); bottom = Math.max(bottom, cy + size);
+      });
+    });
+    page.style.height = (bottom + 20) + "px";
+    // Fit each line to its printed width: squeeze a long one, spread a short one's words.
+    els.forEach(function (d) {
+      const box = parseFloat(d.style.width); d.style.width = "auto";
+      const natural = d.getBoundingClientRect().width; d.style.width = box + "px";
+      const words = Math.max(1, d.textContent.trim().split(/\s+/).length - 1);
+      if (natural > box) { d.style.transformOrigin = "right center"; d.style.transform = "scaleX(" + box / natural + ")"; d.style.width = natural + "px"; d.style.left = (parseFloat(d.style.left) - (natural - box)) + "px"; }
+      else if (natural > box * 0.6) d.style.wordSpacing = (box - natural) / words + "px";
+    });
+    if (center && mains.length) {   // bring the Gemara's column, and the chosen line, into view
+      const at = dafView.sel ? mains[dafView.sel - 1] : mains[0];
+      sc.scrollLeft = ((at.l[0] + at.l[2]) / 2 - L.lo) * scale + 14 - sc.clientWidth / 2;
+      sc.scrollTop = Math.max(0, (at.cy - L.top) * scale - sc.clientHeight / 3);
+    }
+    dafSay();
+  }
+
+  // ---- Shell ----
+  const TABS = [["home", "Home", "home"], ["group", "Group", "people"], ["feed", "Posts", "chat"]];
+  function tab() { const h = location.hash.replace("#", ""); return TABS.some(function (t) { return t[0] === h; }) ? h : "home"; }
+  function render() {
+    const t = tab();
+    app.innerHTML = t === "group" ? group() : t === "feed" ? feed() : home();
+    document.getElementById("tabs").innerHTML = TABS.map(function (x) {
+      return '<a href="#' + x[0] + '"' + (x[0] === t ? ' aria-current="page"' : "") + '>' + icon(x[2]) + x[1] + '</a>';
+    }).join("");
+  }
+  window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
+  document.addEventListener("click", function (e) {
+    const step = e.target.closest("[data-step]");
+    if (step) {
+      const k = step.dataset.step, d = +step.dataset.d;
+      if (k === "from") { const span = log.to - log.from; log.from += d; log.to = log.from + span; } else log[k] += d;
+      if (k !== "minutes") { log.toLine = null; if (k === "from") log.fromLine = null; }
+      logPaint(); return;
+    }
+    const line = e.target.closest(".vl.vm");
+    if (line) {
+      dafView.sel = +line.dataset.n;
+      document.querySelectorAll(".vl.vm.sel").forEach(function (x) { x.classList.remove("sel"); });
+      line.classList.add("sel"); dafSay(); return;
+    }
+    const el = e.target.closest("[data-act]");
+    if (!el) return;
+    const act = el.dataset.act;
+    if (act === "close") { if (e.target === el) closeSheet(); return; }
+    if (act === "close-btn") closeSheet();
+    else if (act === "who") whoSheet(false);
+    else if (act === "pick") { me = byName[el.dataset.name]; store.set("sb40.me", me.name); closeSheet(); render(); }
+    else if (act === "new") { store.set("sb40.me", "guest"); newSheet(); }
+    else if (act === "help") helpSheet();
+    else if (act === "log") logSheet();
+    else if (act === "daf-open") openDaf(log.masechta, log.to, log.toLine && log.toLine.n);
+    else if (act === "daf-close") closeDaf();
+    else if (act === "daf-zoom") { dafView.zoom = Math.max(1, Math.min(3.4, dafView.zoom + 0.45 * +el.dataset.d)); paintDaf(false); }
+    else if (act === "daf-nav") {
+      const max = (M[dafView.masechta].last - 1) * 2 - 1;
+      dafView.amud = Math.max(0, Math.min(max, dafView.amud + +el.dataset.d)); dafView.sel = null; loadDaf();
+    }
+    else if (act === "daf-use") {
+      log.to = dafView.amud; if (log.from > log.to) { log.from = log.to; log.fromLine = null; }
+      log.toLine = dafView.sel < dafView.of ? { n: dafView.sel, of: dafView.of } : null;   // the last line is the whole amud
+      closeDaf(); logPaint();
+    }
+    else if (act === "copy") {
+      const done = function (ok) { el.textContent = ok ? "Copied" : "Press and hold the post to copy it"; };
+      try { navigator.clipboard.writeText(logText()).then(function () { done(true); }, function () { done(false); }); } catch (err) { done(false); }
+    }
+  });
+  document.addEventListener("change", function (e) {
+    if (e.target.id === "logMasechta") { log.masechta = e.target.value; log.from = 0; log.to = 1; log.toLine = null; log.fromLine = null; logPaint(); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (dafov.innerHTML) closeDaf(); else closeSheet(); } });
+
+  render();
+  if (!me && store.get("sb40.me") !== "guest") whoSheet(true);
+})();
+</script>
+
+</body>
+</html>

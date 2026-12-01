@@ -1,0 +1,21 @@
+{
+ "name": "Shas by 40",
+ "short_name": "Shas by 40",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#F2F4FA",
+ "theme_color": "#2456E6",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
