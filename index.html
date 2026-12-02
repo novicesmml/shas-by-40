@@ -71,7 +71,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Home hero */
 .hero { display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; padding: 22px 18px; }
 .ringwrap { position: relative; width: 190px; height: 190px; }
-.ringwrap svg { width: 100%; height: 100%; }
+.ringwrap > svg { width: 100%; height: 100%; }
 .ringmid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
 .ringmid .big { font-size: 44px; font-weight: 800; }
 .ringmid .big.done { color: var(--good); font-size: 64px; }
@@ -212,7 +212,7 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
 <div id="dafov"></div>
 
 <script id="data" type="application/json">
-{"preview":false,"members":[{"name":"Shaya","color":"--p1","goal":{"label":"All of Shas","masechtos":"ALL","by":"2037-03-30","byLabel":"Erev Pesach 5797","days":[0,1,2,3,4],"startPlace":{},"perDay":45,"sub":{"label":"Berachos","masechtos":["Berachos"]}}},{"name":"Zelig","color":"--p2","goal":{"label":"Seder Nashim","byLabel":"his 30th birthday","days":[0,1,2,3,4],"now":"Rosh Hashanah","pending":"Finishing Rosh Hashanah, then Kesubos. For a daily share and a flag, post a line that starts with Goal: and says which masechtos, by when or how many minutes a day, and where you're holding."}}],"posts":[{"id":"3BE5F05B6B5EFA397AE9-1","who":"Shaya","date":"2026-11-29","text":"Sunday: Berachos 2a–2b line 7 · 30 min","minutes":30,"masechta":"Berachos","from":"2a","to":"2b","toLine":{"n":7,"of":53}},{"id":"3BE5F05B6B5EFA397AE9-2","who":"Shaya","date":"2026-11-30","text":"Monday: Berachos 2b–3a line 3 · 37 min","minutes":37,"masechta":"Berachos","from":"2b","to":"3a","fromLine":{"n":7,"of":53},"toLine":{"n":3,"of":50}},{"id":"3BE5F05B6B5EFA397AE9-3","who":"Shaya","date":"2026-12-01","text":"Tuesday: Berachos 3a–4a line 6 · 37 min","minutes":37,"masechta":"Berachos","from":"3a","to":"4a","fromLine":{"n":3,"of":50},"toLine":{"n":6,"of":40}},{"id":"3AE791CA1CCCD95208A0","who":"Zelig","date":"2026-12-01","text":"Today I did Rosh Hashana 29b-30a (chazara) for 15 minutes","minutes":15,"masechta":"Rosh Hashanah","from":"29b","to":"30a"}]}
+{"preview":false,"members":[{"name":"Shaya","color":"--p1","goal":{"label":"All of Shas","masechtos":"ALL","by":"2037-03-30","byLabel":"Erev Pesach 5797","days":[0,1,2,3,4],"startPlace":{},"perDay":45,"sub":{"label":"Berachos","masechtos":["Berachos"]}}},{"name":"Zelig","color":"--p2","goal":{"label":"Seder Nashim","byLabel":"his 30th birthday","days":[0,1,2,3,4],"now":"Rosh Hashanah","pending":"Finishing Rosh Hashanah, then Kesubos. For a daily share and a flag, post a line that starts with Goal: and says which masechtos, by when or how many minutes a day, and where you're holding."}}],"posts":[{"id":"3BE5F05B6B5EFA397AE9-1","who":"Shaya","date":"2026-11-29","text":"Sunday: Berachos 2a–2b line 7 · 30 min","minutes":30,"masechta":"Berachos","from":"2a","to":"2b","toLine":{"n":7,"of":53}},{"id":"3BE5F05B6B5EFA397AE9-2","who":"Shaya","date":"2026-11-30","text":"Monday: Berachos 2b–3a line 3 · 37 min","minutes":37,"masechta":"Berachos","from":"2b","to":"3a","fromLine":{"n":7,"of":53},"toLine":{"n":3,"of":50}},{"id":"3BE5F05B6B5EFA397AE9-3","who":"Shaya","date":"2026-12-01","text":"Tuesday: Berachos 3a–4a line 6 · 37 min","minutes":37,"masechta":"Berachos","from":"3a","to":"4a","fromLine":{"n":3,"of":50},"toLine":{"n":6,"of":40}},{"id":"3AE791CA1CCCD95208A0","who":"Zelig","date":"2026-12-01","text":"Today I did Rosh Hashana 29b-30a (chazara) for 15 minutes","minutes":15,"masechta":"Rosh Hashanah","from":"29b","to":"30a","chazara":true}]}
 </script>
 
 <script>
@@ -242,7 +242,7 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
   // Dafim in a post. A time-only post has none. A post can stop partway down an amud (toLine:
   // {n, of} = line n of the amud's `of` Gemara lines) and the next one picks up there (fromLine).
   function daf(p) {
-    if (!p.from || !p.to) return 0;
+    if (!p.from || !p.to || p.chazara) return 0;   // chazara: time counts, the dafim are not new
     let a = amud(p.to) - amud(p.from) + 1;
     if (p.toLine) a -= 1 - p.toLine.n / p.toLine.of;
     if (p.fromLine) a -= p.fromLine.n / p.fromLine.of;
@@ -337,7 +337,7 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
     return { m: m, g: g, name: m.name, c: "var(" + m.color + ")", total: total, done: done, by: by, perDay: perDay, weekShare: weekShare,
              weekDaf: weekDaf, counted: counted, mins: mins, todayDaf: todayDaf, streak: streak, sub: sub,
              posts: posts, last: posts[posts.length - 1], pct: weekShare ? counted / weekShare : 0, wk: weekShare ? weekAmt / weekShare : 0, week: week, learnedDays: learnedDays,
-             unit: unit, needDaf: needDaf, weekAmt: weekAmt, todayAmt: todayAmt, postedToday: postedToday,
+             unit: unit, needDaf: needDaf, weekAmt: weekAmt, todayAmt: todayAmt, todayMins: minutes(on(TODAY)), postedToday: postedToday,
              // No daily share yet (a goal still missing its date): a day is done once you've posted.
              noPace: !perDay, doneToday: perDay ? todayAmt >= perDay * 0.95 : postedToday,
              allMins: minutes(posts), allDaf: sum(posts) };
@@ -346,8 +346,10 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
   // An amount in the person's own unit: "1.5 daf" or "45 min".
   function A(x, p) { return p.unit === "min" ? fmt(x) + " min" : fmt(x, 1) + " daf"; }
   function N(x, p) { return p.unit === "min" ? fmt(x) : fmt(x, 1); }
+  // What someone with no daily share yet has learned: whatever they posted, new dafim and time.
+  function loose(d, m) { return [d > 0 ? fmt(d, 1) + " daf" : "", m > 0 ? dur(m) : ""].filter(Boolean).join(" · ") || "learned"; }
   function weekSay(p) {
-    if (p.noPace) return '<b>' + A(p.weekAmt, p) + '</b> this week';
+    if (p.noPace) return '<b>' + loose(p.weekDaf, p.mins) + '</b> this week';
     return '<b>' + N(p.weekAmt, p) + ' of ' + A(p.weekShare, p) + '</b> this week' +
       (p.wk >= 1 ? ' · <span class="ok">crowned</span>' : ' · ' + N(p.weekShare - p.weekAmt, p) + ' to the flag');
   }
@@ -401,7 +403,7 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
     const p = me, doneToday = p.doneToday, frac = p.noPace ? (p.postedToday ? 1 : 0) : p.todayAmt / p.perDay;
     const togo = p.noPace ? 0 : Math.max(0, p.perDay - p.todayAmt);
     const mid = doneToday
-      ? '<div class="big done">' + icon("check") + '</div><span>' + (p.todayAmt ? A(p.todayAmt, p) + ' today' : 'learned today') + '</span>'
+      ? '<div class="big done">' + icon("check") + '</div><span>' + (p.noPace ? loose(p.todayDaf, p.todayMins) + ' today' : p.todayAmt ? A(p.todayAmt, p) + ' today' : 'learned today') + '</span>'
       : p.noPace ? '<div class="big" style="font-size:30px">Not yet</div><span>today</span>'
       : '<div class="big num">' + N(togo, p) + '</div><span>' + p.unit + ' to go today</span>';
     const say = doneToday ? "Done for today. " + (p.streak > 1 ? p.streak + " days in a row!" : "Nice start.")
@@ -435,7 +437,7 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
         (p.unit === "min" ? '<li>Your daily time: <b>' + A(p.perDay, p) + '</b>, ' + esc(dayNames(p.g.days)) + '</li>' : "") +
         (p.noPace ? '<li>No daily share yet: the goal needs a date first.</li>' : "") +
         (p.needDaf ? '<li>To finish on time: <b>' + fmt(p.needDaf, 1) + ' daf a day</b>' + (p.unit === "min" ? '. This week so far: ' + fmt(p.weekDaf, 1) + ' daf in ' + p.learnedDays + ' day' + (p.learnedDays === 1 ? "" : "s") : ", " + esc(dayNames(p.g.days))) + '</li>' : "") +
-        '<li>This week: <b>' + (p.noPace ? A(p.weekAmt, p) : N(p.weekAmt, p) + ' of ' + A(p.weekShare, p)) + '</b></li>' +
+        '<li>This week: <b>' + (p.noPace ? loose(p.weekDaf, p.mins) : N(p.weekAmt, p) + ' of ' + A(p.weekShare, p)) + '</b></li>' +
         (p.total ? '<li>Whole goal: <b>' + fmt(p.done, 1) + ' of ' + fmt(p.total) + ' dafim</b> (' + fmt(100 * p.done / p.total, 1) + '%)</li>' : "") +
       '</ul></details></div></div>';
   }
@@ -447,7 +449,7 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
     const wkDaf = people.reduce(function (s, p) { return s + p.weekDaf; }, 0), wkMin = people.reduce(function (s, p) { return s + p.mins; }, 0);
     const faces = people.map(function (p) { return '<span class="face' + (p.postedToday ? " done" : "") + '" style="--c:' + p.c + '" title="' + esc(p.name) + '">' + esc(p.name[0]) + '</span>'; }).join("");
     const cards = order.map(function (p) {
-      const t = p.doneToday ? '<span class="ok">Done today · ' + A(p.todayAmt, p) + '</span>'
+      const t = p.doneToday ? '<span class="ok">' + (p.noPace ? 'Learned today · ' + loose(p.todayDaf, p.todayMins) : 'Done today · ' + A(p.todayAmt, p)) + '</span>'
         : p.postedToday ? 'Started today · ' + N(p.todayAmt, p) + ' of ' + A(p.perDay, p) : "Hasn't learned yet today";
       const waiting = p.g.pending ? '<div class="muted small">' + esc(p.g.pending) + '</div>' : "";
       const nudge = p !== me && !p.postedToday && p.wk < 1
@@ -493,7 +495,7 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
         '<div class="meta"><b style="color:var(--ink)">' + esc(x.who) + '</b><span>' + esc(hday(date(x.date))) + '</span>' + (x.example ? '<span class="pill">made up</span>' : "") + '</div>' +
         '<div class="bubble">' + esc(x.text) + '</div>' +
         '<div class="read num">' + (x.from
-          ? '<b>+' + fmt(daf(x), 1) + ' daf</b> · <span class="he">' + M[x.masechta].he + '</span> ' + esc(x.from) + (x.from === x.to ? "" : '–' + esc(x.to)) + (x.minutes ? ' · ' + x.minutes + ' min' : "")
+          ? '<b>' + (x.chazara ? 'Chazara' : '+' + fmt(daf(x), 1) + ' daf') + '</b> · <span class="he">' + M[x.masechta].he + '</span> ' + esc(x.from) + (x.from === x.to ? "" : '–' + esc(x.to)) + (x.minutes ? ' · ' + x.minutes + ' min' : "")
           : '<b>+' + (x.minutes || 0) + ' min</b>') + '</div></div></div>';
     }).join("");
     return '<div class="screen"><div class="top"><div><h1>Posts</h1><div class="muted small">Straight from the WhatsApp group</div></div></div>' +
@@ -537,7 +539,7 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
   function logDaf() { return daf({ from: amudName(log.from), to: amudName(log.to), toLine: log.toLine, fromLine: log.fromLine }); }
   function logSheet() {
     const p = me;
-    const lastDaf = p.posts.filter(function (x) { return x.from; }).pop();
+    const lastDaf = p.posts.filter(function (x) { return x.from && !x.chazara; }).pop();
     log.masechta = lastDaf ? lastDaf.masechta : p.sub ? p.sub.first : (p.g.now || "Berachos");
     const start = lastDaf ? amud(lastDaf.to) + 1 : (p.g.startPlace && p.g.startPlace[log.masechta] ? amud(p.g.startPlace[log.masechta]) + 1 : 0);
     log.from = start; log.to = start + 1; log.minutes = 45; log.toLine = null; log.fromLine = null;
