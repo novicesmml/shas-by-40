@@ -27,8 +27,8 @@ img { max-width: 100%; }
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
 <style>
-/* Layout: a phone app. Three tabs at the bottom: Home is about you (streak, today, log), Race is
-   everyone, Posts is the chat feed. Logging opens a sheet that writes the WhatsApp post. */
+/* Layout: a phone app. Four tabs at the bottom: Home is about you (streak, today, log), Group is
+   everyone, Masechtos is each masechta's progress and every daf's count, Posts is the chat feed. Logging opens a sheet that writes the WhatsApp post. */
 :root {
   --bg: #F2F4FA; --card: #FFFFFF; --ink: #131A2E; --muted: #5A637A; --faint: #8D96AB; --line: #DDE2EC;
   --track: #E4E8F1; --p1: #2456E6; --p2: #0C9A78; --p3: #8A4FD3; --flame: #F0612D; --gold: #E3A008; --gold-ink: #6B4A00;
@@ -144,9 +144,30 @@ details b { color: var(--ink); font-weight: 600; }
 .bubble { display: inline-block; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 7px 12px; font-size: 15px; margin: 3px 0; }
 .read { font-size: 14px; color: var(--muted); }
 .read b { color: var(--c); font-weight: 700; }
+/* Masechtos: a bar for each masechta, and under it every daf with how many times it was learned */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 14px 5px 5px; font-weight: 600; }
+.chip[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.mas summary { list-style: none; font-size: 16px; color: var(--ink); display: flex; flex-direction: column; gap: 8px; }
+.mas summary::-webkit-details-marker { display: none; }
+.mas .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.mas .more { font-size: 14px; color: var(--muted); }
+.mas .more::after { content: "Show every daf"; } .mas[open] .more::after { content: "Hide the dafim"; }
+.dafgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px 6px; margin: 14px 0 10px; }
+.dt { display: flex; flex-direction: column; gap: 3px; text-align: center; font-size: 12px; color: var(--muted); }
+.dt .hv { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.dt .hv span { position: relative; height: 24px; border-radius: 5px; background: var(--track); overflow: hidden; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--ink); }
+.dt .hv i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c); }
+.dt .hv b { position: relative; }
+.dt .hv span.full { color: #fff; }
+.rest { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.rest .r { display: grid; grid-template-columns: minmax(0, 1fr) 70px auto; gap: 10px; align-items: center; font-size: 14px; color: var(--ink); }
+.rest .bar { height: 8px; }
+.check { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.check input { width: 22px; height: 22px; accent-color: var(--btn); }
 /* Tab bar */
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
-.tabs nav { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+.tabs nav { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
 .tabs a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 0 8px; font-size: 12px; font-weight: 500; color: var(--faint); text-decoration: none; }
 .tabs a svg { font-size: 24px; }
 .tabs a[aria-current="page"] { color: var(--ink); font-weight: 700; }
@@ -277,6 +298,38 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
   const TODAY = iso(today);
   const weekStart = addDays(today, -today.getDay());
 
+  // Every amud someone has learned and how many times: their place when they joined, then each post.
+  // A post that stops partway down an amud leaves it part learned (part: 0 to 1). Chazara of an amud
+  // that was never posted means it was learned before, so it counts as the second time.
+  function shasMap(g, posts) {
+    const map = {};
+    const at = function (m) { return map[m] || (map[m] = { times: [], part: [] }); };
+    Object.keys(g.startPlace || {}).forEach(function (m) { const t = at(m); for (let i = 0; i <= amud(g.startPlace[m]); i++) t.times[i] = 1; });
+    posts.forEach(function (x) {
+      if (!x.from || !x.to) return;
+      const t = at(x.masechta), a = amud(x.from), b = amud(x.to);
+      for (let i = a; i <= b; i++) {
+        if (i === b && x.toLine) { if (!x.chazara) t.part[i] = Math.max(t.part[i] || 0, x.toLine.n / x.toLine.of); continue; }
+        t.times[i] = x.chazara ? Math.max(1, t.times[i] || 0) + 1 : (t.times[i] || 0) + 1;
+      }
+    });
+    return map;
+  }
+  // One masechta for one person: dafim learned, amudim learned more than once, and (with a goal of
+  // learning each amud T times) how far along that is.
+  function masStat(p, m) {
+    const t = p.map[m] || { times: [], part: [] }, n = M[m].dafim * 2, T = p.g.times || 1;
+    let learned = 0, again = 0, full = 0, sum = 0;
+    for (let i = 0; i < n; i++) {
+      const k = t.times[i] || 0;
+      learned += k ? 1 : (t.part[i] || 0);
+      if (k >= 2) again++;
+      if (k >= T) full++;
+      sum += Math.min(k, T);
+    }
+    return { t: t, n: n, T: T, daf: learned / 2, again: again, full: full, frac: sum / (T * n) };
+  }
+
   const people = D.members.map(function (m) {
     const g = m.goal;
     // A goal can be dafim (finishing something by a date), a daily time, or both. With a daily
@@ -337,7 +390,7 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
     return { m: m, g: g, name: m.name, c: "var(" + m.color + ")", total: total, done: done, by: by, perDay: perDay, weekShare: weekShare,
              weekDaf: weekDaf, counted: counted, mins: mins, todayDaf: todayDaf, streak: streak, sub: sub,
              posts: posts, last: posts[posts.length - 1], pct: weekShare ? counted / weekShare : 0, wk: weekShare ? weekAmt / weekShare : 0, week: week, learnedDays: learnedDays,
-             unit: unit, needDaf: needDaf, weekAmt: weekAmt, todayAmt: todayAmt, todayMins: minutes(on(TODAY)), postedToday: postedToday,
+             unit: unit, needDaf: needDaf, list: list, map: shasMap(g, posts), weekAmt: weekAmt, todayAmt: todayAmt, todayMins: minutes(on(TODAY)), postedToday: postedToday,
              // No daily share yet (a goal still missing its date): a day is done once you've posted.
              noPace: !perDay, doneToday: perDay ? todayAmt >= perDay * 0.95 : postedToday,
              allMins: minutes(posts), allDaf: sum(posts) };
@@ -487,6 +540,50 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
       '<div class="card"><div class="roster">' + roster + '</div></div></div>';
   }
 
+  // ---- Masechtos: a progress bar for each masechta, and every daf with how many times ----
+  let shasWho = null;
+  function dafGrid(st) {
+    let h = "";
+    for (let d = 0; d < st.n / 2; d++) {
+      h += '<div class="dt num">' + (d + 2) + '<div class="hv">' + [0, 1].map(function (side) {
+        const i = d * 2 + side, k = st.t.times[i] || 0, part = st.t.part[i] || 0;
+        const say = amudName(i) + ": " + (k ? "learned " + (k === 1 ? "once" : k + " times") : part ? "part learned" : "not yet");
+        const fill = k ? '<i style="width:100%;opacity:' + (k >= st.T ? 1 : 0.25 + 0.5 * k / st.T) + '"></i>' : part ? '<i style="width:' + Math.max(15, part * 100) + '%;opacity:0.45"></i>' : "";
+        return '<span' + (k >= st.T ? ' class="full"' : "") + ' title="' + say + '" aria-label="' + say + '">' + fill + (k >= 2 || (k && st.T > 1) ? '<b>' + k + '</b>' : "") + '</span>';
+      }).join("") + '</div></div>';
+    }
+    return h;
+  }
+  function shas() {
+    const p = byName[shasWho] || me || people[0], T = p.g.times || 1;
+    const lastDaf = p.posts.filter(function (x) { return x.from; }).pop();
+    const now = lastDaf ? lastDaf.masechta : p.sub ? p.sub.first : p.g.now;
+    const open = BAVLI.map(function (b) { return b[0]; }).filter(function (m) { return m === now || p.map[m]; })
+      .sort(function (a, b) { return (b === now) - (a === now); });
+    const rest = p.list.filter(function (m) { return open.indexOf(m) < 0; });
+    const chips = people.length > 1 ? '<div class="chips">' + people.map(function (q) {
+      return '<button class="chip" data-act="shas-who" data-name="' + esc(q.name) + '" aria-pressed="' + (q === p) + '">' + avatar(q, "s") + esc(q.name) + (q === me ? " (you)" : "") + '</button>';
+    }).join("") + '</div>' : "";
+    const cards = open.map(function (m) {
+      const st = masStat(p, m);
+      const chaz = T > 1 ? '<div class="bar"><div style="width:' + 100 * st.frac + '%;opacity:0.55"></div></div><div class="muted small num">' + st.full + ' of ' + st.n + ' amudim learned ' + T + ' times</div>'
+        : st.again ? '<div class="muted small num">Chazara: ' + st.again + ' amud' + (st.again === 1 ? "" : "im") + ' learned more than once</div>' : "";
+      return '<details class="card mas"' + (m === now ? " open" : "") + '><summary><div class="row"><span style="font-size:20px;font-weight:700">' + esc(m) + ' <span class="he muted" style="font-weight:500">' + M[m].he + '</span></span>' +
+        '<span class="muted small num">' + fmt(st.daf, 1) + ' of ' + M[m].dafim + ' daf</span></div>' +
+        '<div class="bar"><div style="width:' + Math.min(100, 100 * st.daf / M[m].dafim) + '%"></div></div>' + chaz + '<span class="more"></span></summary>' +
+        '<div class="dafgrid">' + dafGrid(st) + '</div>' +
+        '<div class="muted small">Each box is a daf: the left half is amud a, the right half amud b. A number is how many times' + (T > 1 ? ", and a half fills in at " + T : "") + '.</div></details>';
+    }).join("");
+    const more = rest.length ? '<div class="card"><details><summary>' + (open.length ? "The rest of the goal: " : "") + rest.length + ' masechtos still to come</summary><div class="rest">' + rest.map(function (m) {
+      return '<div class="r"><span>' + esc(m) + ' <span class="he muted">' + M[m].he + '</span></span><div class="bar"><div style="width:0;min-width:0"></div></div><span class="muted num">' + M[m].dafim + ' daf</span></div>';
+    }).join("") + '</div></details></div>' : "";
+    return '<div class="screen" style="--c:' + p.c + '"><div class="top"><div><h1>Masechtos</h1><div class="muted small">' + esc(p === me ? "Your" : p.name + "'s") + ' dafim, and how many times each</div></div></div>' +
+      previewNote() + chips +
+      (cards || '<div class="card muted" style="text-align:center">Nothing posted yet.</div>') + more +
+      '<div class="muted small">It fills in from the posts in the group. For chazara, write the word in your post: <b style="color:var(--ink)">Kesubos 19a–19b chazara · 20 min</b>. The time counts, and the amud gets its second time here.' +
+      (T > 1 ? "" : ' To aim for a number of times, put it in your goal post: <b style="color:var(--ink)">each amud 3 times</b>.') + '</div></div>';
+  }
+
   // ---- Posts: the chat feed ----
   function feed() {
     const rows = D.posts.slice().reverse().map(function (x) {
@@ -526,15 +623,16 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
   }
   function helpSheet() {
     sheet('<h3>How it works</h3>' + HOW + '<div class="field"><span class="lab">A learning post</span><code class="fmt">Kesubos 23a–24b · 40 min</code></div>' +
+      '<div class="field"><span class="lab">Chazara: the time counts, and Masechtos shows how many times you learned each amud</span><code class="fmt">Kesubos 19a–19b chazara · 20 min</code></div>' +
       '<div class="field"><span class="lab">Your goal, once</span><code class="fmt">' + esc(GOAL_EXAMPLE) + '</code></div>' +
       '<div class="field"><span class="lab">Add a daily time if you want one, with a daf goal or on its own</span><code class="fmt">Goal: All of Shas by Erev Pesach 5797. Now: Berachos. 45 min a day, Sun–Thu.</code></div>' +
       '<button class="ghost" data-act="close-btn">Got it</button>');
   }
   // Log learning: pick where you learned and how long; it writes the group post.
-  const log = { masechta: "Berachos", from: 0, to: 1, minutes: 45, toLine: null, fromLine: null };
+  const log = { masechta: "Berachos", from: 0, to: 1, minutes: 45, toLine: null, fromLine: null, chazara: false };
   function logText() {
     const range = log.from === log.to ? amudName(log.from) : amudName(log.from) + "–" + amudName(log.to);
-    return log.masechta + " " + range + (log.toLine ? " line " + log.toLine.n : "") + " · " + log.minutes + " min";
+    return log.masechta + " " + range + (log.toLine ? " line " + log.toLine.n : "") + (log.chazara ? " chazara" : "") + " · " + log.minutes + " min";
   }
   function logDaf() { return daf({ from: amudName(log.from), to: amudName(log.to), toLine: log.toLine, fromLine: log.fromLine }); }
   function logSheet() {
@@ -542,13 +640,14 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
     const lastDaf = p.posts.filter(function (x) { return x.from && !x.chazara; }).pop();
     log.masechta = lastDaf ? lastDaf.masechta : p.sub ? p.sub.first : (p.g.now || "Berachos");
     const start = lastDaf ? amud(lastDaf.to) + 1 : (p.g.startPlace && p.g.startPlace[log.masechta] ? amud(p.g.startPlace[log.masechta]) + 1 : 0);
-    log.from = start; log.to = start + 1; log.minutes = 45; log.toLine = null; log.fromLine = null;
+    log.from = start; log.to = start + 1; log.minutes = 45; log.toLine = null; log.fromLine = null; log.chazara = false;
     if (lastDaf && lastDaf.toLine) { log.from = amud(lastDaf.to); log.to = log.from; log.fromLine = lastDaf.toLine; }   // pick up mid-amud
     sheet('<h3>Log learning</h3>' +
       '<div class="field"><label for="logMasechta">Masechta</label><select id="logMasechta">' + BAVLI.map(function (b) { return '<option' + (b[0] === log.masechta ? " selected" : "") + '>' + b[0] + '</option>'; }).join("") + '</select></div>' +
       '<div class="two"><div class="field"><span class="lab">From</span><div class="stepper"><button data-step="from" data-d="-1" aria-label="Earlier">−</button><output id="logFrom"></output><button data-step="from" data-d="1" aria-label="Later">+</button></div></div>' +
       '<div class="field"><span class="lab">To</span><div class="stepper"><button data-step="to" data-d="-1" aria-label="Earlier">−</button><output id="logTo"></output><button data-step="to" data-d="1" aria-label="Later">+</button></div></div></div>' +
       '<button class="ghost" id="logMark" data-act="daf-open" hidden>Mark the exact line on the daf</button>' +
+      '<label class="check"><input type="checkbox" id="logChaz"> This was chazara (review)</label>' +
       '<div class="field"><span class="lab">How long</span><div class="stepper"><button data-step="minutes" data-d="-5" aria-label="Less">−</button><output id="logMin"></output><button data-step="minutes" data-d="5" aria-label="More">+</button></div></div>' +
       '<div class="field"><span class="lab">Your post</span><div class="outmsg"><span id="logOut" style="font-size:17px;font-weight:600;white-space:normal"></span><span id="logDaf"></span></div></div>' +
       '<a class="cta wa" id="logSend" target="_blank" rel="noopener" href="#">Post in WhatsApp</a>' +
@@ -564,7 +663,7 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
     document.getElementById("logTo").textContent = amudName(log.to);
     document.getElementById("logMin").textContent = log.minutes + " min";
     document.getElementById("logOut").textContent = logText();
-    document.getElementById("logDaf").textContent = "+" + fmt(logDaf(), 2) + " daf";
+    document.getElementById("logDaf").textContent = log.chazara ? "chazara" : "+" + fmt(logDaf(), 2) + " daf";
     const mark = document.getElementById("logMark");
     mark.hidden = !hasDaf(log.masechta, log.to);
     mark.textContent = log.toLine ? "Up to line " + log.toLine.n + " of " + log.toLine.of + " on " + amudName(log.to) + " · change" : "Mark the exact line on the daf";
@@ -654,11 +753,11 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
   }
 
   // ---- Shell ----
-  const TABS = [["home", "Home", "home"], ["group", "Group", "people"], ["feed", "Posts", "chat"]];
+  const TABS = [["home", "Home", "home"], ["group", "Group", "people"], ["shas", "Masechtos", "book"], ["feed", "Posts", "chat"]];
   function tab() { const h = location.hash.replace("#", ""); return TABS.some(function (t) { return t[0] === h; }) ? h : "home"; }
   function render() {
     const t = tab();
-    app.innerHTML = t === "group" ? group() : t === "feed" ? feed() : home();
+    app.innerHTML = t === "group" ? group() : t === "shas" ? shas() : t === "feed" ? feed() : home();
     document.getElementById("tabs").innerHTML = TABS.map(function (x) {
       return '<a href="#' + x[0] + '"' + (x[0] === t ? ' aria-current="page"' : "") + '>' + icon(x[2]) + x[1] + '</a>';
     }).join("");
@@ -687,6 +786,7 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
     else if (act === "pick") { me = byName[el.dataset.name]; store.set("sb40.me", me.name); closeSheet(); render(); }
     else if (act === "new") { store.set("sb40.me", "guest"); newSheet(); }
     else if (act === "help") helpSheet();
+    else if (act === "shas-who") { shasWho = el.dataset.name; render(); }
     else if (act === "log") logSheet();
     else if (act === "daf-open") openDaf(log.masechta, log.to, log.toLine && log.toLine.n);
     else if (act === "daf-close") closeDaf();
@@ -706,6 +806,7 @@ code.fmt { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospac
     }
   });
   document.addEventListener("change", function (e) {
+    if (e.target.id === "logChaz") { log.chazara = e.target.checked; logPaint(); }
     if (e.target.id === "logMasechta") { log.masechta = e.target.value; log.from = 0; log.to = 1; log.toLine = null; log.fromLine = null; logPaint(); }
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (dafov.innerHTML) closeDaf(); else closeSheet(); } });
