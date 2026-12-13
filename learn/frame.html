@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- The daf for the group web app's Learn screen: the iPhone app's tzuras hadaf page
+     (ShasBy40/Resources/Daf/daf.html) run in a frame. daf-renderer and daf-bridge.js are the
+     app's own files, unchanged. The bridge's messages (layout, help, select) go to the web app,
+     and the web app sends render / show / select / zoom here (see "Learn" in app.html).
+     The page is laid out 780px wide, as in the app, and scaled (see fit). -->
+<style>
+@font-face { font-family: Vilna; src: url(../fonts/Mekorot-Vilna.ttf); }
+@font-face { font-family: VilnaBold; src: url(../fonts/Mekorot-Vilna-Bold.ttf); }
+@font-face { font-family: Rashi; src: url(../fonts/Mekorot-Rashi.ttf); }
+html, body { margin: 0; background: #FBF7EE; color: #1d1a16; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overflow-x: auto; }
+#sizer { position: relative; overflow: hidden; margin: 0 auto; }
+#wrap { padding: 22px 30px 40px; width: 720px; position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#hdr { display: flex; justify-content: space-between; direction: rtl; font-family: Vilna, serif; font-size: 18px; margin-bottom: 10px; }
+#stage { position: relative; }
+#daf { position: relative; }
+/* The bridge places its marks from on-screen sizes, which the scale has already applied: undo it here. */
+#marks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; transform-origin: 0 0; }
+.mk { position: absolute; border-radius: 3px; }
+.mk.range { background: rgba(31, 79, 209, 0.10); }
+.mk.sel { background: rgba(31, 79, 209, 0.26); box-shadow: 0 0 0 2px #1F4FD1; }
+.mk.help { background: rgba(31, 79, 209, 0.17); border-radius: 2px; }
+.mk.start { height: 3px !important; background: #1F4FD1; }
+b.hdr { font-family: VilnaBold, serif; font-weight: normal; font-size: 1.45em; }
+b.dh { font-family: Vilna, serif; font-weight: normal; font-size: 1.08em; }
+.vpage { position: relative; }
+.vl { position: absolute; white-space: nowrap; direction: rtl; text-align: right; overflow: visible; }
+.vl.vm { color: #1d1a16; }
+.vl.vc { color: #2a2620; }
+.vl .hdr { font-family: VilnaBold, serif; }
+/* Rashi and Tosafos as printed in the Vilna Shas: a heavier Rashi script, and each dibbur hamaschil in
+   square letters as tall as the Rashi script around it, ending with a period. */
+.vl.vc { color: #1d1a16; -webkit-text-stroke: 0.3px currentColor; }
+.vl b.dh { font-family: Vilna, serif; font-weight: normal; font-size: 1.22em; -webkit-text-stroke: 0.35px currentColor; }
+/* A Tosafos dibbur's first word: about 1.6 times the height of the letters around it, and centred
+   on the line (it reaches as far below the line as above it), as printed. */
+.vl b.dh.d0 { font-family: VilnaBold, Vilna, serif; font-size: 2em; line-height: 0; -webkit-text-stroke: 0; position: relative; top: 0.11em; }
+[class*="styles_inner"], [class*="styles_outer"] { -webkit-text-stroke: 0.3px currentColor; }
+#empty { font-family: system-ui, sans-serif; color: #5A606B; text-align: center; padding: 80px 30px; font-size: 22px; direction: ltr; }
+</style>
+<script>
+// The bridge posts to the iPhone app's message handler and, when there is none, pushes onto
+// window.__dafMessages. Here that "push" hands the message to the web app.
+window.__dafMessages = { push: function (m) { parent.postMessage({ sb40daf: m }, "*"); } };
+</script>
+<script src="daf-renderer.umd.js"></script>
+<script src="daf-bridge.js"></script>
+</head>
+<body>
+<div id="sizer">
+  <div id="wrap">
+    <div id="hdr"><span id="hdrDaf"></span><span id="hdrName"></span></div>
+    <div id="stage"><div id="daf"></div><div id="marks"></div></div>
+  </div>
+</div>
+<script>
+(function () {
+  const PAGE = 780;                       // #wrap's width with its padding
+  const sizer = document.getElementById("sizer"), wrap = document.getElementById("wrap"), marks = document.getElementById("marks");
+  // The scale: the reader's own (set with − and +, kept by the web app), else the frame's width,
+  // but never so small that the Gemara can't be read (then the page scrolls sideways).
+  let fixed = null, s = 1;
+  function fit() {
+    s = fixed || Math.min(1, Math.max(document.documentElement.clientWidth / PAGE, 0.85));
+    wrap.style.transform = "scale(" + s + ")";
+    marks.style.transform = "scale(" + (1 / s) + ")";
+    sizer.style.width = PAGE * s + "px";
+    sizer.style.height = wrap.offsetHeight * s + "px";
+  }
+  window.addEventListener("resize", fit);          // runs before the bridge measures again (it waits 120 ms)
+  if (window.ResizeObserver) new ResizeObserver(function () { sizer.style.height = wrap.offsetHeight * s + "px"; }).observe(wrap);
+  fit();
+  window.addEventListener("message", function (e) {
+    if (e.source !== parent) return;
+    const m = e.data || {};
+    if (m.sb40 === "render") {
+      fit(); ShasDaf.render(m.p);
+      window.scrollTo(Math.max(0, (sizer.offsetWidth - innerWidth) / 2), 0);   // the Gemara's column, in the middle
+    }
+    else if (m.sb40 === "show") ShasDaf.showSegment(m.seg, m.how || "center");
+    else if (m.sb40 === "select") ShasDaf.select(m.line);
+    else if (m.sb40 === "zoom") {
+      // Keep the middle of the screen where it was.
+      const cx = (window.scrollX + innerWidth / 2) / s, cy = (window.scrollY + innerHeight / 2) / s;
+      if (m.s) fixed = m.s;
+      if (m.f) { fixed = Math.max(0.4, Math.min(3, s * m.f)); parent.postMessage({ sb40daf: { type: "scale", s: fixed } }, "*"); }
+      fit();
+      window.scrollTo(cx * s - innerWidth / 2, cy * s - innerHeight / 2);
+      window.dispatchEvent(new Event("resize"));    // the bridge measures its lines again
+    }
+  });
+  parent.postMessage({ sb40daf: { type: "ready" } }, "*");
+})();
+</script>
+</body>
+</html>
