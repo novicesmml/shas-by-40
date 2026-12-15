@@ -261,6 +261,65 @@
     });
   }
 
+  // ---- The printed page (the Oz Vehadar scan) ----
+  // p.scan (Resources/Scans/<id>-scan.json, from tools/vilna/to_scan.py): {img, lo, top, w, h,
+  // main: [[x0, y0, x1, y1, words, segs, bold], …], words: {line: [[x0, x1], …]}} in scan pixels.
+  // The page is the image; over each Gemara word lies an invisible span.w with its passage, so
+  // measuring, taps, the open passage's highlight and marking a line work as on the drawn page.
+  // Where the ink gave no word edges for a line, its words share the line by their letters.
+  // The picture runs from x0 to x1 on the scan, the margins included; p.margins shows all of it,
+  // otherwise the page is the text block (lo to lo + w) and the rest is cut off. Either way the
+  // shown width fills the 720 px page. (Older scan files have no x0/x1: the picture is the block.)
+  function renderScan(host, p) {
+    const S = p.scan, width = 720;
+    const x0 = S.x0 == null ? S.lo : S.x0, x1 = S.x1 == null ? S.lo + S.w : S.x1;
+    const left = p.margins ? x0 : S.lo, shown = p.margins ? x1 - x0 : S.w;
+    const scale = width / shown;
+    const page = document.createElement('div');
+    page.className = 'vpage spage';
+    page.style.width = width + 'px';
+    page.style.height = (S.h * scale) + 'px';
+    page.style.overflow = 'hidden';
+    const img = document.createElement('img');
+    img.src = S.img;
+    img.alt = '';
+    img.draggable = false;
+    img.style.left = ((x0 - left) * scale) + 'px';
+    img.style.width = ((x1 - x0) * scale) + 'px';
+    img.style.height = (S.h * scale) + 'px';
+    page.appendChild(img);
+    (S.main || []).forEach(function (l, li) {
+      const ws = l[4] || [], segs = l[5] || [];
+      if (!ws.length) return;
+      let spans = S.words && S.words[String(li)];
+      if (!spans || spans.length !== ws.length) {
+        // Right to left, each word's share of the line by its letters, a letter's room between.
+        const total = ws.reduce(function (n, t) { return n + t.length; }, 0) + (ws.length - 1);
+        let right = l[2];
+        spans = ws.map(function (t, i) {
+          const wPx = (l[2] - l[0]) * t.length / total, gap = (l[2] - l[0]) / total;
+          const s = [right - wPx, right];
+          right -= wPx + (i < ws.length - 1 ? gap : 0);
+          return s;
+        });
+      }
+      const top = (l[1] - S.top) * scale, height = Math.max(8, (l[3] - l[1]) * scale);
+      ws.forEach(function (t, i) {
+        const sp = document.createElement('span');
+        sp.className = 'w sw';
+        sp.dataset.s = segs[i];
+        sp.textContent = t;
+        sp.style.left = ((spans[i][0] - left) * scale) + 'px';
+        sp.style.width = Math.max(2, (spans[i][1] - spans[i][0]) * scale) + 'px';
+        sp.style.top = top + 'px';
+        sp.style.height = height + 'px';
+        page.appendChild(sp);
+      });
+    });
+    host.appendChild(page);
+    return img;
+  }
+
   function measure() {
     const stage = document.getElementById('stage').getBoundingClientRect();
     const words = Array.prototype.slice.call(document.querySelectorAll('span.w'));
@@ -382,6 +441,18 @@
   // Gestures: a tap opens the passage (learn) or marks the line (mark). A finger that moves is
   // scrolling, and a second finger is a pinch: neither is a tap.
   let press = null;
+  // The learning keys (learn mode only), sent to the app instead of scrolling the page:
+  // ← → amud, ↑ ↓ passage, space the clock, F focus mode, Esc close / leave focus.
+  const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
+                 ' ': 'space', f: 'focus', F: 'focus', Escape: 'escape' };
+  document.addEventListener('keydown', function (e) {
+    if (state.mode !== 'learn' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = KEYS[e.key];
+    if (!k) return;
+    e.preventDefault();
+    if (!e.repeat || k === 'up' || k === 'down') post({ type: 'key', key: k });
+  });
+
   document.addEventListener('pointerdown', function (e) {
     if (!state.rendered || press) { press = null; return; }
     press = { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId };
@@ -427,6 +498,22 @@
         host.innerHTML = '<div id="empty">' + esc(p.emptyMessage || 'This amud’s text isn’t in the app yet.') + '</div>';
         state.lines = [];
         post({ type: 'layout', lineCount: 0, lines: [] });
+        return;
+      }
+      if (p.scan) {
+        const tokenS = state.renderToken = (state.renderToken || 0) + 1;
+        const img = renderScan(host, p);
+        // The tap areas are placed by number, so they work at once; only the scroll to the open
+        // passage waits for the picture (and gives up waiting after a second).
+        state.rendered = true;
+        measure();
+        let revealed = false;
+        const show = function () {
+          if (revealed || tokenS !== state.renderToken) return;
+          revealed = true; reveal('center');
+        };
+        if (img.complete) setTimeout(show, 30);
+        else { img.onload = img.onerror = function () { setTimeout(show, 30); }; setTimeout(show, 1000); }
         return;
       }
       if (p.layout) {
