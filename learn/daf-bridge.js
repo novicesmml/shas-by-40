@@ -9,7 +9,7 @@
 // translates. It can start and end in the middle of a line.
 (function () {
   const MOVE_TOLERANCE = 10;
-  const state = { mode: 'learn', lines: [], startLine: null, selected: null, help: null, rendered: false };   // help: the open passage
+  const state = { mode: 'learn', lines: [], startLine: null, selected: null, help: null, was: null, rendered: false };   // help: the open passage; was: the one just closed
 
   function post(msg) {
     try { window.webkit.messageHandlers.daf.postMessage(msg); }
@@ -382,10 +382,12 @@
         d.style.top = (L.bottom + 1) + 'px';
         marks.appendChild(d);
       }
-      if (state.help != null) {
-        // The open passage: on each line, from its first word there to its last.
+      // The open passage, or (faintly) the one just closed, so the eye finds its place again.
+      const shown = state.help != null ? state.help : state.was;
+      if (shown != null) {
+        // On each line, from the passage's first word there to its last.
         const stage = document.getElementById('stage').getBoundingClientRect();
-        const seg = String(state.help);
+        const seg = String(shown), cls = state.help != null ? 'help' : 'was';
         lines.forEach(function (L) {
           let left = Infinity, right = -Infinity;
           L.words.forEach(function (sp) {
@@ -394,7 +396,7 @@
             left = Math.min(left, b.left - stage.left);
             right = Math.max(right, b.right - stage.left);
           });
-          if (right > left) marks.appendChild(box('help', { left: left, right: right, top: L.top, bottom: L.bottom }, 2));
+          if (right > left) marks.appendChild(box(cls, { left: left, right: right, top: L.top, bottom: L.bottom }, 2));
         });
       }
     }
@@ -472,7 +474,9 @@
     } else {
       const seg = segAt(p.x, p.y);
       if (seg == null) return;
-      state.help = seg === state.help ? null : seg;
+      const before = state.help;
+      state.help = seg === state.help ? null : seg;     // tapping the open passage again closes it
+      state.was = state.help == null ? before : null;
       paint();
       post({ type: 'help', seg: state.help });
       setTimeout(function () { reveal('nearest'); }, 420);
@@ -481,6 +485,19 @@
   document.addEventListener('pointerup', function (e) { endPress(e, false); }, { passive: true });
   document.addEventListener('pointercancel', function (e) { endPress(e, true); }, { passive: true });
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  // The reader is using the daf (a touch, a click, the mouse wheel or trackpad): the app may start a
+  // paused clock again (Settings › While learning). At most once every two seconds. Not 'scroll':
+  // the app scrolls the page itself (keeping your place when the panel opens or closes).
+  // (Scrolling by finger or trackpad in the web view's scroll view is reported by DafWeb.)
+  let lastActivity = 0;
+  function activity() {
+    const now = Date.now();
+    if (now - lastActivity < 2000) return;
+    lastActivity = now;
+    post({ type: 'activity' });
+  }
+  document.addEventListener('pointerdown', activity, { passive: true });
+  document.addEventListener('wheel', activity, { passive: true });
 
   window.ShasDaf = {
     render: function (p) {
@@ -488,6 +505,7 @@
       state.startLine = p.startLine == null ? null : p.startLine;
       state.selected = p.selectedLine == null ? null : p.selectedLine;
       state.help = p.helpSeg == null ? null : p.helpSeg;
+      state.was = null;
       state.rendered = false;
       document.getElementById('hdrDaf').textContent = p.dafLabel || '';
       document.getElementById('hdrName').textContent = p.masechtaHe || '';
@@ -553,7 +571,25 @@
     select: function (line) { state.selected = line; paint(); },
     setStart: function (line) { state.startLine = line; paint(); },
     // Opens (highlights) a passage, or none when seg is null.
-    showSegment: function (seg, how) { state.help = seg == null ? null : seg; paint(); reveal(how); },
+    // Closing one (seg null) leaves it faintly marked until the next passage or amud.
+    showSegment: function (seg, how) {
+      if (seg == null && state.help != null) state.was = state.help;
+      if (seg != null) state.was = null;
+      state.help = seg == null ? null : seg;
+      paint(); reveal(how);
+    },
+    // Where the open (or just closed) passage starts, in page coordinates (they don't change with
+    // zoom): the app keeps it at the same spot on screen when the panel resizes the daf.
+    anchor: function () {
+      const seg = state.help != null ? state.help : state.was;
+      if (seg == null) return null;
+      const first = document.querySelector('span.w[data-s="' + seg + '"]');
+      if (!first) return null;
+      const r = first.getBoundingClientRect();
+      return { x: r.left + window.scrollX, y: r.top + window.scrollY };
+    },
+    // Brings the open passage into view (after the app has put the reader's zoom back).
+    reveal: function (how) { reveal(how || 'nearest'); },
     lineTop: function (line) { const L = state.lines[line]; return L ? L.top : 0; }
   };
   window.addEventListener('resize', function () { if (state.rendered) setTimeout(measure, 120); });
